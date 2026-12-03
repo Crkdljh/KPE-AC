@@ -167,10 +167,9 @@ for (const video of document.querySelectorAll('video')) {
   // The markup enables native autoplay without JavaScript. Here the viewport
   // controls playback so a paused clip stays paused when the reader returns.
   video.autoplay = false;
-  if (video.closest('#real-world')) {
-    video.defaultPlaybackRate = 2;
-    video.playbackRate = 2;
-  }
+  const rate = Number(video.closest('[data-playback-rate]')?.dataset.playbackRate ?? 1);
+  video.defaultPlaybackRate = rate;
+  video.playbackRate = rate;
 
   function syncPlayback() {
     if (document.hidden || visible.size === 0) {
@@ -225,16 +224,9 @@ for (const film of document.querySelectorAll('.suite-film')) {
   const video = film.querySelector('video');
   const picker = film.querySelector('select');
   const caption = film.querySelector('figcaption p');
-  const badge = film.querySelector('.suite-horizon');
-  const number = badge.querySelector('strong');
-  let horizons = [];
-  let active = false;
 
   function selectTask() {
     const task = picker.selectedOptions[0];
-    active = false;
-    badge.hidden = true;
-    horizons = task.dataset.horizons.split(',').map(Number);
     film.querySelector('.task-display').textContent = 'Task ' + task.dataset.id;
     caption.textContent = task.textContent;
     if (video.getAttribute('src') !== task.value) {
@@ -245,32 +237,6 @@ for (const film of document.querySelectorAll('.suite-film')) {
     }
   }
 
-  function showHorizon(time) {
-    if (!active) return;
-    // Frame zero precedes the first action. Each subsequent frame spans one 20 Hz control step.
-    let step = Math.floor(time * 20 + 1e-6);
-    let index = 0;
-    while (index < horizons.length - 1 && step >= horizons[index]) {
-      step -= horizons[index++];
-    }
-    number.textContent = horizons[index];
-    badge.hidden = false;
-  }
-
-  video.addEventListener('playing', () => {
-    active = true;
-    showHorizon(video.currentTime);
-  });
-  video.addEventListener('seeked', () => showHorizon(video.currentTime));
-  if (video.requestVideoFrameCallback) {
-    const onFrame = (_, frame) => {
-      showHorizon(frame.mediaTime);
-      video.requestVideoFrameCallback(onFrame);
-    };
-    video.requestVideoFrameCallback(onFrame);
-  } else {
-    video.addEventListener('timeupdate', () => showHorizon(video.currentTime));
-  }
   picker.addEventListener('change', selectTask);
   selectTask();
   picker.closest('label').hidden = false;

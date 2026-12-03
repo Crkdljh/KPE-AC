@@ -135,8 +135,6 @@ tbody tr:last-child>* {border-bottom:0}
 .suite-heading h4 {font-size:1.12rem;font-weight:600;letter-spacing:-.035em}
 .suite-screen {position:relative;overflow:hidden;border-radius:.5rem;background:var(--panel)}
 .suite-screen video {width:100%;height:auto;aspect-ratio:1;display:block}
-.suite-horizon {position:absolute;top:.7rem;left:.7rem;color:white;background:#15202eee;border-radius:.3rem;padding:.32rem .55rem;font:.82rem/1.4 var(--sans);pointer-events:none}
-.suite-horizon strong {font:500 .88rem var(--mono);color:#bdd8ff}
 .suite-film figcaption {display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding-top:.6rem}
 .suite-film figcaption p {color:#354459;line-height:1.45;font-size:1rem}
 .task-picker {position:relative;display:inline-flex;align-items:center;gap:.3rem;flex-shrink:0;border:1px solid #cbd5e4;background:#fff;border-radius:.38rem;padding:.32rem .5rem;font-size:.86rem;line-height:1.25;color:var(--deep);font-variant-numeric:tabular-nums}

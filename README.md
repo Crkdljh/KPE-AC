@@ -19,6 +19,6 @@ Open [the local page](http://127.0.0.1:8080/) and refresh after editing a file.
 | To change | Edit |
 | --- | --- |
 | Abstract, method, experiment tables, or task choices | [index.html](index.html) |
-| Figures, videos, or poster frames | [assets/](assets/). When replacing a rollout, update its video path, poster, and horizon data together in `index.html`. |
+| Figures, videos, or poster frames | [assets/](assets/). Update the video and poster paths in `index.html`. For RoboCasa, also update the horizon data to match the recording. |
 | Layout and typography | [style.css](style.css). The RoboCasa video and chart layout is in [rollout.css](rollout.css). |
 | How the horizon markers and numbers follow playback | [page.js](page.js) |
