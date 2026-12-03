@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="166" height="30" viewBox="0 0 166 30" role="img" aria-label="Project page source">
-  <title>Project page source</title>
-  <rect width="166" height="30" rx="5" fill="#344fb7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="30" viewBox="0 0 132 30" role="img" aria-label="Project page">
+  <title>Project page</title>
+  <rect width="132" height="30" rx="5" fill="#344fb7"/>
   <path transform="translate(11,6)" d="M1 2.5h15v12H1z M1 6h15 M3.5 4.2h.4 M5.5 4.2h.4" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="34" y="19.5" fill="white" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="600">Project page source</text>
+  <text x="34" y="19.5" fill="white" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="600">Project page</text>
 </svg>

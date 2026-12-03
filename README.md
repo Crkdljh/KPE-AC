@@ -6,11 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="paper/KPE-AC.pdf"><img src="assets/readme/paper.svg" alt="Read the paper (PDF)"></a>
+  <img src="assets/readme/arxiv.svg" alt="arXiv (coming soon)">
   &nbsp;
-  <a href="https://github.com/CrookdGenius/KPE-AC/tree/website"><img src="assets/readme/website.svg" alt="Browse the project page source"></a>
-  &nbsp;
-  <a href="supplementary/README.md"><img src="assets/readme/code.svg" alt="Open the RoboCasa code and setup guide"></a>
+  <a href="http://localhost:59306/preview/"><img src="assets/readme/website.svg" alt="Project page"></a>
 </p>
 
 <p align="center">
@@ -33,17 +31,99 @@
 
 ## RoboCasa results
 
-The RoboCasa evaluation uses **π₀.₅ + KPE-AC** on 28 tasks, with 50 episodes per task and environment seed 7. The policy completed **691 of 1,400 episodes (49.36%)**.
+**Table 1. Success rates (%) on 28 RoboCasa tasks.** Entries report mean ± SD across three environment seeds, with 50 episodes per task and seed. *h* denotes the execution horizon.
 
-| Task group | Successful episodes | Success rate |
-| :--- | ---: | ---: |
-| Relocation | 227 / 350 | 64.86% |
-| Container | 212 / 350 | 60.57% |
-| Rotation | 148 / 350 | 42.29% |
-| Button | 104 / 350 | 29.71% |
-| **Overall** | **691 / 1,400** | **49.36%** |
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Method</th>
+      <th colspan="5" scope="colgroup">Success Rate (%) ↑</th>
+    </tr>
+    <tr>
+      <th scope="col">Relocation</th>
+      <th scope="col">Container</th>
+      <th scope="col">Rotation</th>
+      <th scope="col">Button</th>
+      <th scope="col">Overall</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="6"><em>Fixed horizon</em></td>
+    </tr>
+    <tr>
+      <td>π<sub>0.5</sub> (<i>h</i>=5)</td>
+      <td align="right">54.10&#8239;±&#8239;0.87</td>
+      <td align="right">46.48&#8239;±&#8239;0.72</td>
+      <td align="right">40.38&#8239;±&#8239;5.67</td>
+      <td align="right">22.38&#8239;±&#8239;2.14</td>
+      <td align="right">40.83&#8239;±&#8239;1.16</td>
+    </tr>
+    <tr>
+      <td>π<sub>0.5</sub> (<i>h</i>=10)</td>
+      <td align="right"><ins>60.67</ins>&#8239;±&#8239;2.75</td>
+      <td align="right">52.29&#8239;±&#8239;0.76</td>
+      <td align="right"><strong>46.38</strong>&#8239;±&#8239;3.06</td>
+      <td align="right">29.24&#8239;±&#8239;2.92</td>
+      <td align="right">47.14&#8239;±&#8239;1.04</td>
+    </tr>
+    <tr>
+      <td>π<sub>0.5</sub> (<i>h</i>=30)</td>
+      <td align="right">59.90&#8239;±&#8239;3.00</td>
+      <td align="right">57.76&#8239;±&#8239;1.03</td>
+      <td align="right">44.57&#8239;±&#8239;3.48</td>
+      <td align="right"><strong>32.48</strong>&#8239;±&#8239;2.75</td>
+      <td align="right"><ins>48.68</ins>&#8239;±&#8239;0.97</td>
+    </tr>
+    <tr>
+      <td>π<sub>0.5</sub> (<i>h</i>=50)</td>
+      <td align="right">52.76&#8239;±&#8239;1.47</td>
+      <td align="right">56.67&#8239;±&#8239;1.44</td>
+      <td align="right">39.81&#8239;±&#8239;0.59</td>
+      <td align="right">26.38&#8239;±&#8239;1.86</td>
+      <td align="right">43.90&#8239;±&#8239;0.46</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td colspan="6"><em>Adaptive horizon</em></td>
+    </tr>
+    <tr>
+      <td>AAC (<i>N</i>=20)</td>
+      <td align="right">52.57&#8239;±&#8239;2.00</td>
+      <td align="right">54.29&#8239;±&#8239;3.37</td>
+      <td align="right">36.67&#8239;±&#8239;1.67</td>
+      <td align="right">25.33&#8239;±&#8239;1.00</td>
+      <td align="right">42.21&#8239;±&#8239;0.19</td>
+    </tr>
+    <tr>
+      <td>AutoHorizon</td>
+      <td align="right">54.57&#8239;±&#8239;1.43</td>
+      <td align="right">58.29&#8239;±&#8239;1.48</td>
+      <td align="right">38.86&#8239;±&#8239;2.23</td>
+      <td align="right"><ins>31.90</ins>&#8239;±&#8239;2.92</td>
+      <td align="right">45.90&#8239;±&#8239;1.34</td>
+    </tr>
+    <tr>
+      <td>Random horizon<sup>†</sup></td>
+      <td align="right">55.94&#8239;±&#8239;1.05</td>
+      <td align="right"><ins>58.54</ins>&#8239;±&#8239;2.93</td>
+      <td align="right">42.81&#8239;±&#8239;1.30</td>
+      <td align="right">30.48&#8239;±&#8239;5.04</td>
+      <td align="right">46.94&#8239;±&#8239;1.98</td>
+    </tr>
+    <tr>
+      <td><strong>KPE-AC (ours)</strong></td>
+      <td align="right"><strong>61.52</strong>&#8239;±&#8239;2.92</td>
+      <td align="right"><strong>61.33</strong>&#8239;±&#8239;0.66</td>
+      <td align="right"><ins>44.95</ins>&#8239;±&#8239;2.46</td>
+      <td align="right">30.67&#8239;±&#8239;4.36</td>
+      <td align="right"><strong>49.62</strong>&#8239;±&#8239;1.20</td>
+    </tr>
+  </tbody>
+</table>
 
-Each group contains seven tasks. These counts come from the recorded run accompanying the submitted code. The paper also reports means across three seeds and comparisons with fixed and adaptive horizons. [Evaluation configuration](supplementary/configs/robocasa_ours.json) · [Aggregation script](supplementary/code/aggregate_results.py) · [Full benchmark results](paper/KPE-AC.pdf)
+<sup>†</sup>At each query, the control independently samples from a fixed histogram of KPE-AC’s selected horizons pooled over successful and failed rollouts, without conditioning on the current observation. **Bold** and <ins>underlined</ins> means mark the best and second-best results per column.
 
 ## Run the RoboCasa code
 
@@ -70,3 +150,4 @@ PYTHONPATH=code python -m unittest discover -s code/tests -v
   note   = {Preprint}
 }
 ```
+
