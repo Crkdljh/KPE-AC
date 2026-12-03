@@ -106,30 +106,6 @@ for (const film of document.querySelectorAll('.robo-film')) {
   picker.closest('label').hidden = false;
 }
 
-const copyButton = byId('copy-bib');
-let resetCopy;
-copyButton.addEventListener('click', async () => {
-  const citation = byId('bibtex').textContent.trim();
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(citation);
-    copied = true;
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(byId('bibtex'));
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    try { copied = document.execCommand('copy'); } catch { /* Leave the citation selected for manual copy. */ }
-    if (copied) selection.removeAllRanges();
-  }
-  const message = copied ? 'Copied' : 'Citation selected';
-  copyButton.querySelector('span').textContent = message;
-  byId('copy-status').textContent = copied ? 'Citation copied to clipboard.' : 'Use your device’s copy command to copy the selected citation.';
-  clearTimeout(resetCopy);
-  resetCopy = setTimeout(() => { copyButton.querySelector('span').textContent = 'Copy citation'; }, 2400);
-});
-
 const navigation = Array.from(document.querySelectorAll('.nav-link'));
 function updateNavigation() {
   const offset = document.querySelector('.masthead').offsetHeight + 100;
@@ -137,7 +113,6 @@ function updateNavigation() {
   for (const link of navigation) {
     if (document.querySelector(link.hash).getBoundingClientRect().top <= offset) active = link.hash.slice(1);
   }
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) active = 'citation';
   for (const link of navigation) {
     const current = link.hash === '#' + active;
     link.classList.toggle('current', current);
