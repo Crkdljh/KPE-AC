@@ -249,7 +249,7 @@ PY
 ## Citation
 
 ```bibtex
-@misc{lee2026kpeac,
+@misc{kpeac2026,
   title  = {{KPE-AC}: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models},
   author = {Lee, Junhyuk and Kong, Mangyu and Oh, Sekwon and Kim, Euntai},
   year   = {2026},
