@@ -9,4 +9,4 @@ Yonsei University
 
 KPE-AC chooses how many actions a vision-language-action model executes before it observes the scene again. It measures late corrections along the flow that generates an action chunk and checks whether successive chunks agree on their overlapping actions. The paper evaluates this approach in RoboCasa, LIBERO, and real-world manipulation.
 
-The supplementary code covers the RoboCasa evaluation. It includes the action sampler, execution-horizon controller, configuration, and instructions for running the policy and aggregating episode outcomes. For the exact threshold used in the submitted implementation, see the [implementation note](supplementary/README.md#implementation-note).
+The supplementary code covers the RoboCasa evaluation. It includes the action sampler, execution-horizon controller, configuration, and instructions for running the policy and aggregating episode outcomes.
