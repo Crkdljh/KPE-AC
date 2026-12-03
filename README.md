@@ -1,12 +1,74 @@
-# KPE-AC
+<h1 align="center">KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models</h1>
 
-**Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models**
+<p align="center">
+  <strong>Junhyuk Lee</strong> · <strong>Mangyu Kong</strong> · <strong>Sekwon Oh</strong> · <strong>Euntai Kim</strong><sup>*</sup><br>
+  Yonsei University &nbsp; · &nbsp; <sup>*</sup>Corresponding author
+</p>
 
-Junhyuk Lee, Mangyu Kong, Sekwon Oh, and Euntai Kim (corresponding author)  
-Yonsei University
+<p align="center">
+  <a href="paper/KPE-AC.pdf"><img src="assets/readme/paper.svg" alt="Read the paper (PDF)"></a>
+  &nbsp;
+  <a href="https://github.com/CrookdGenius/KPE-AC/tree/website"><img src="assets/readme/website.svg" alt="Browse the project page source"></a>
+  &nbsp;
+  <a href="supplementary/README.md"><img src="assets/readme/code.svg" alt="Open the RoboCasa code and setup guide"></a>
+</p>
 
-[Paper (PDF)](paper/KPE-AC.pdf) · [RoboCasa code and setup](supplementary/README.md) · [Project page source](https://github.com/CrookdGenius/KPE-AC/tree/website)
+<p align="center">
+  <img src="assets/readme/overview.png" width="920" alt="A robot receives the instruction Turn On Stove. Its action expert generates a chunk, and the correction energy along that chunk determines a candidate execution horizon.">
+</p>
 
-KPE-AC chooses how many actions a vision-language-action model executes before it observes the scene again. It measures late corrections along the flow that generates an action chunk and checks whether successive chunks agree on their overlapping actions. The paper evaluates this approach in RoboCasa, LIBERO, and real-world manipulation.
+## Overview
 
-The supplementary code covers the RoboCasa evaluation. It includes the action sampler, execution-horizon controller, configuration, and instructions for running the policy and aggregating episode outcomes.
+**How many actions should a robot execute before looking again?** A vision-language-action policy can generate a whole sequence of actions in one query. KPE-AC looks inside that generation process to decide how much of the sequence the robot should follow.
+
+1. **Read the current chunk.** Late corrections along the denoising path reveal which predicted actions are still changing. KPE-AC uses this signal to select a candidate execution horizon.
+2. **Check the previous plan.** Cross-Chunk Consistency compares the actions that two consecutive plans predict for the same future time steps. If the plans diverge, the robot can reobserve sooner.
+
+<details>
+<summary><strong>See how KPE and Cross-Chunk Consistency select the horizon</strong></summary>
+
+<img src="assets/readme/method.png" width="920" alt="Two stages of KPE-AC. The first computes action-wise correction energy over late denoising steps. The second checks overlapping predictions to choose the executed prefix.">
+
+</details>
+
+## Results
+
+Success rates (%) with **π₀.₅**. Simulation entries are means across three seeds with 50 episodes per task per seed. On the SO-101 robot, Pick-and-Place pools 60 trials per method and Target Placement pools 36.
+
+| Benchmark | Task or suite | AutoHorizon | KPE-AC |
+| :--- | :--- | ---: | ---: |
+| RoboCasa | Overall · 28 tasks | 45.90 | **49.62** |
+| LIBERO | Spatial | 98.77 | **99.33** |
+| LIBERO | Object | 99.17 | **99.33** |
+| LIBERO | Goal | 97.20 | **98.00** |
+| LIBERO | Long | 91.17 | **95.07** |
+| SO-101 | Pick-and-Place | 41.67 | **55.00** |
+| SO-101 | Target Placement | 50.00 | **63.89** |
+
+The paper also reports fixed-horizon and AAC baselines, variability across seeds, and LIBERO results for π₀ and GR00T N1.5. [Full results in the paper](paper/KPE-AC.pdf)
+
+## Run the RoboCasa code
+
+From the repository root, run the controller tests in a Python environment with NumPy installed.
+
+```bash
+cd supplementary
+PYTHONPATH=code python -m unittest discover -s code/tests -v
+```
+
+| To… | Start here |
+| :--- | :--- |
+| Set up the simulator and checkpoint | [Installation and dependencies](supplementary/docs/SETUP.md) |
+| Inspect the generation and horizon selection code | [Flow sampler](supplementary/code/kpe_ac/flow.py) · [Execution-horizon controller](supplementary/code/kpe_ac/controller.py) |
+| Run a rollout or the 28-task evaluation | [RoboCasa evaluation guide](supplementary/README.md) · [Task configuration](supplementary/configs/robocasa_ours.json) |
+
+## Citation
+
+```bibtex
+@misc{lee2026kpeac,
+  title  = {{KPE-AC}: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models},
+  author = {Lee, Junhyuk and Kong, Mangyu and Oh, Sekwon and Kim, Euntai},
+  year   = {2026},
+  note   = {Preprint}
+}
+```

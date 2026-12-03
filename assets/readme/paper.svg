@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="30" viewBox="0 0 108 30" role="img" aria-label="Paper PDF">
+  <title>Paper PDF</title>
+  <rect width="108" height="30" rx="5" fill="#252e3b"/>
+  <path transform="translate(11,6)" d="M3 1h7l4 4v12H3z M10 1v4h4 M5.8 9h5.5 M5.8 12h4" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="34" y="19.5" fill="white" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="600">Paper PDF</text>
+</svg>

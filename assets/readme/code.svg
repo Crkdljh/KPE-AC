@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="30" viewBox="0 0 141 30" role="img" aria-label="RoboCasa code">
+  <title>RoboCasa code</title>
+  <rect width="141" height="30" rx="5" fill="#13665b"/>
+  <path transform="translate(11,6)" d="m5 5-4 4 4 4 M12 5l4 4-4 4 M10 3l-3 12" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="34" y="19.5" fill="white" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="600">RoboCasa code</text>
+</svg>
