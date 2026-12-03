@@ -413,12 +413,13 @@ document.addEventListener('visibilitychange', () => {
 
 const modelPicker = byId('libero-backbone');
 function updateBackbone() {
+  const selected = modelPicker.querySelector('input:checked').value;
   for (const panel of document.querySelectorAll('[data-backbone]')) {
-    panel.hidden = panel.dataset.backbone !== modelPicker.value;
+    panel.hidden = panel.dataset.backbone !== selected;
   }
 }
 modelPicker.addEventListener('change', updateBackbone);
-modelPicker.closest('label').hidden = false;
+modelPicker.hidden = false;
 updateBackbone();
 
 for (const film of document.querySelectorAll('.suite-film')) {

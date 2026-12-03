@@ -56,7 +56,8 @@
   <section id="abstract" class="abstract-band" aria-labelledby="abstract-title">
     <div class="wrap abstract-text">
       <h2 id="abstract-title">Abstract</h2>
-      <p>Action chunking enables a vision-language-action (VLA) policy to predict multiple future actions in a single inference, improving efficiency while maintaining temporal coherence. A main challenge is selecting the execution horizon—that is, how many actions from the generated chunk to execute before querying the policy again. Short horizons allow frequent observation updates and more precise control but require more computation, whereas long horizons reduce inference frequency but delay responses to changes in the environment. Recent works have proposed adaptive execution-horizon selection methods, but this problem is still underexplored. In this work, we look inside the generation process of a single action chunk to guide adaptive action chunking. Inspired by Kinetic Path Energy analysis in image generation, we introduce Kinetic Path Energy-guided Adaptive Chunking (KPE-AC). We adapt KPE to action generation by measuring deviations from constant-velocity transport, yielding correction KPE. We analyze how this energy reflects uncertainty in future actions and leverage it to determine how many actions to execute. Beyond looking inside a single action chunk, we assess Cross-Chunk Consistency (CCC) by comparing actions predicted for the same future time steps in the previous and current action chunks. CCC adjusts the execution horizon while leaving the predicted actions unchanged. Experiments in simulation and real-world manipulation demonstrate the effectiveness of KPE-AC across multiple flow-based VLA backbones.</p>
+      <p>How many actions should a robot execute before it looks again? Vision-language-action policies predict a sequence of actions at each query. A short execution horizon gives the robot frequent feedback, while a longer one reduces inference cost.</p>
+      <p>KPE-AC selects this horizon from a single action chunk. It measures late corrections during denoising, then compares overlapping actions in consecutive plans to decide when to reobserve. Across RoboCasa, LIBERO, and real-world manipulation, this approach improves task success with existing flow-based policies.</p>
     </div>
   </section>
   <section id="method" class="wrap content-section method" aria-labelledby="method-title">
@@ -171,7 +172,7 @@
       <article id="libero" class="experiment">
         <div class="experiment-title"><h3>LIBERO</h3></div>
         <p class="libero-intro">π₀.₅ + KPE-AC completed 38 of 40 tasks in this recording run. We attempted each task once with seed 7 and execution horizons of 5–10 steps.</p>
-        <div class="suite-gallery">
+        <div class="suite-gallery" role="region" aria-label="Successful LIBERO rollouts by suite" tabindex="0">
           <figure class="suite-film">
             <div class="suite-heading"><h4>Spatial</h4><span>10 of 10 succeeded</span></div>
             <div class="suite-screen"><video width="720" height="720" playsinline controls muted preload="none" poster="assets/libero/spatial/task-03.jpg" src="assets/libero/spatial/task-03.mp4" aria-describedby="instruction-spatial" aria-label="LIBERO Spatial recording"><a href="assets/libero/spatial/task-03.mp4">Open recording</a></video>
@@ -218,7 +219,16 @@
           </figure>
         </div>
         <div class="table-title libero-title"><h4>Benchmark results from the paper</h4>
-           <label class="model-picker" hidden>Backbone <span class="select-wrap"><select id="libero-backbone"><option>π₀</option><option selected>π₀.₅</option><option>GR00T N1.5</option></select><svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg></span></label></div>
+          <fieldset class="model-picker" id="libero-backbone" hidden>
+            <legend class="sr-only">Backbone for benchmark results</legend>
+            <span aria-hidden="true">Backbone</span>
+            <div class="model-options">
+              <label><input class="sr-only" type="radio" name="backbone" value="π₀"><span>π₀</span></label>
+              <label><input class="sr-only" type="radio" name="backbone" value="π₀.₅" checked><span>π₀.₅</span></label>
+              <label><input class="sr-only" type="radio" name="backbone" value="GR00T N1.5"><span>GR00T N1.5</span></label>
+            </div>
+          </fieldset>
+        </div>
         <div class="backbone-table" data-backbone="π₀" hidden><div class="table-scroll" role="region" aria-label="LIBERO backbone transfer · π₀" tabindex="0"><table><caption class="sr-only">LIBERO backbone transfer · π₀</caption><thead><tr><th scope="col">Method</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th></tr></thead><tbody>
 <tr><th scope="row">Fixed h = 5</th><td>95.93<span class="sd"> ± 1.29</span></td><td>97.13<span class="sd"> ± 1.01</span></td><td>92.80<span class="sd"> ± 1.80</span></td><td>80.27<span class="sd"> ± 1.40</span></td></tr>
 <tr><th scope="row">AAC (N = 20)</th><td>90.87<span class="sd"> ± 1.70</span></td><td>96.67<span class="sd"> ± 0.50</span></td><td>91.33<span class="sd"> ± 1.29</span></td><td>81.73<span class="sd"> ± 0.83</span></td></tr>
@@ -239,7 +249,9 @@
       </article>
       <article class="analysis experiment" id="analysis">
         <div class="experiment-title"><h3>Efficiency &amp; ablations</h3></div>
-        <details class="evidence-detail"><summary><span>Rollout efficiency</span><svg class="icon" aria-hidden="true"><use href="#chevron-icon"/></svg></summary><div class="detail-body"><div class="table-scroll" role="region" aria-label="RoboCasa rollout efficiency" tabindex="0"><table><caption class="sr-only">RoboCasa rollout efficiency</caption><thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th><th scope="col">Queries / 100 steps</th><th scope="col">Chunks / 100 steps</th><th scope="col">Mean actual horizon</th><th scope="col">Policy ms / step</th></tr></thead><tbody>
+        <section class="analysis-table">
+          <h4>Rollout efficiency</h4>
+          <div class="table-scroll" role="region" aria-label="RoboCasa rollout efficiency" tabindex="0"><table><caption class="sr-only">RoboCasa rollout efficiency</caption><thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th><th scope="col">Queries / 100 steps</th><th scope="col">Chunks / 100 steps</th><th scope="col">Mean actual horizon</th><th scope="col">Policy ms / step</th></tr></thead><tbody>
 <tr><th scope="row">Fixed h = 5</th><td>40.83</td><td>20.04</td><td>20.04</td><td>4.99</td><td>127.51</td></tr>
 <tr><th scope="row">Fixed h = 10</th><td>47.14</td><td>10.05</td><td>10.05</td><td>9.95</td><td>67.04</td></tr>
 <tr><th scope="row">Fixed h = 30</th><td>48.68</td><td>3.39</td><td>3.39</td><td>29.50</td><td>24.50</td></tr>
@@ -248,18 +260,25 @@
 <tr><th scope="row">AutoHorizon</th><td>45.90</td><td>4.16</td><td>4.16</td><td>24.03</td><td>27.53</td></tr>
 <tr><th scope="row">Matched random horizon</th><td>46.94</td><td>5.88</td><td>5.88</td><td>17.00</td><td>16.12</td></tr>
 <tr class="ours"><th scope="row">KPE-AC</th><td>49.62</td><td>5.87</td><td>5.87</td><td>17.04</td><td>16.03</td></tr>
-</tbody></table></div><p class="table-note">Policy queries and generated chunks per 100 executed RoboCasa steps, pooled across successful and failed episodes.</p></div></details>
-<details class="evidence-detail"><summary><span>Selector latency</span><svg class="icon" aria-hidden="true"><use href="#chevron-icon"/></svg></summary><div class="detail-body"><div class="table-scroll" role="region" aria-label="Selector overhead per query" tabindex="0"><table><caption class="sr-only">Selector overhead per query</caption><thead><tr><th scope="col">Method</th><th scope="col">Mean (ms)</th><th scope="col">Median (ms)</th><th scope="col">P95 (ms)</th><th scope="col">Added (ms)</th><th scope="col">Overhead (%)</th></tr></thead><tbody>
+</tbody></table></div><p class="table-note">Policy queries and generated chunks per 100 executed RoboCasa steps, pooled across successful and failed episodes.</p>
+        </section>
+<section class="analysis-table">
+          <h4>Selector latency</h4>
+          <div class="table-scroll" role="region" aria-label="Selector overhead per query" tabindex="0"><table><caption class="sr-only">Selector overhead per query</caption><thead><tr><th scope="col">Method</th><th scope="col">Mean (ms)</th><th scope="col">Median (ms)</th><th scope="col">P95 (ms)</th><th scope="col">Added (ms)</th><th scope="col">Overhead (%)</th></tr></thead><tbody>
 <tr><th scope="row">Base policy</th><td>134.82</td><td>134.74</td><td>136.11</td><td>0.00</td><td>0.00</td></tr>
 <tr><th scope="row">Base + KPE</th><td>136.02</td><td>136.00</td><td>137.48</td><td>1.20</td><td>0.89</td></tr>
 <tr class="ours"><th scope="row">Base + KPE + CCC</th><td>136.12</td><td>136.11</td><td>137.61</td><td>1.30</td><td>0.97</td></tr>
-</tbody></table></div><p class="table-note">Steady-state query latency under matched hardware, inputs, precision, and denoising steps.</p></div></details>
-<details class="evidence-detail"><summary><span>Component ablations</span><svg class="icon" aria-hidden="true"><use href="#chevron-icon"/></svg></summary><div class="detail-body"><div class="table-scroll" role="region" aria-label="RoboCasa component ablation" tabindex="0"><table><caption class="sr-only">RoboCasa component ablation</caption><thead><tr><th scope="col">Method</th><th scope="col">Relocation</th><th scope="col">Container</th><th scope="col">Rotation</th><th scope="col">Button</th><th scope="col">Overall</th><th scope="col">Gain (pp)</th></tr></thead><tbody>
+</tbody></table></div><p class="table-note">Steady-state query latency under matched hardware, inputs, precision, and denoising steps.</p>
+        </section>
+<section class="analysis-table">
+          <h4>Component ablations</h4>
+          <div class="table-scroll" role="region" aria-label="RoboCasa component ablation" tabindex="0"><table><caption class="sr-only">RoboCasa component ablation</caption><thead><tr><th scope="col">Method</th><th scope="col">Relocation</th><th scope="col">Container</th><th scope="col">Rotation</th><th scope="col">Button</th><th scope="col">Overall</th><th scope="col">Gain (pp)</th></tr></thead><tbody>
 <tr><th scope="row">Fixed h = 5</th><td>54.10<span class="sd"> ± 0.87</span></td><td>46.48<span class="sd"> ± 0.72</span></td><td>40.38<span class="sd"> ± 5.67</span></td><td>22.38<span class="sd"> ± 2.14</span></td><td>40.83<span class="sd"> ± 1.16</span></td><td>—</td></tr>
 <tr><th scope="row">KPE only</th><td>56.86<span class="sd"> ± 2.97</span></td><td>57.71<span class="sd"> ± 1.87</span></td><td>43.52<span class="sd"> ± 0.44</span></td><td>30.67<span class="sd"> ± 3.34</span></td><td>47.19<span class="sd"> ± 0.69</span></td><td>+6.36</td></tr>
 <tr><th scope="row">CCC only</th><td>56.29<span class="sd"> ± 3.75</span></td><td>57.33<span class="sd"> ± 2.01</span></td><td>41.14<span class="sd"> ± 1.51</span></td><td>27.33<span class="sd"> ± 0.44</span></td><td>45.52<span class="sd"> ± 1.58</span></td><td>+4.69</td></tr>
 <tr class="ours"><th scope="row">KPE + CCC</th><td>61.52<span class="sd"> ± 2.92</span></td><td>61.33<span class="sd"> ± 0.66</span></td><td>44.95<span class="sd"> ± 2.46</span></td><td>30.67<span class="sd"> ± 4.36</span></td><td>49.62<span class="sd"> ± 1.20</span></td><td>+8.79</td></tr>
-</tbody></table></div><p class="table-note">RoboCasa success (%) across three seeds. Gain is measured in percentage points relative to fixed h = 5.</p></div></details>
+</tbody></table></div><p class="table-note">RoboCasa success (%) across three seeds. Gain is measured in percentage points relative to fixed h = 5.</p>
+        </section>
 
       </article>
     </div>
