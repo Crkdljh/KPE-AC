@@ -1,0 +1,158 @@
+{
+  "method": "KPE-AC",
+  "checkpoint_repo": "robocasa/robocasa365_checkpoints",
+  "checkpoint_path": "pi05_pretrain_human300/multitask_learning/75000",
+  "policy_config": "pi05_pretrain_human300",
+  "environment_seed": 7,
+  "policy_seed": 0,
+  "episodes_per_task": 50,
+  "prediction_horizon": 50,
+  "denoising_steps": 10,
+  "late_intervals": 5,
+  "active_action_dimensions": 12,
+  "minimum_horizon": 5,
+  "maximum_horizon": 50,
+  "image_size": 224,
+  "tasks": [
+    {
+      "name": "CoffeeSetupMug",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "NavigateKitchen",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "PickPlaceCounterToCabinet",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "PickPlaceCounterToStove",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "PickPlaceDrawerToCounter",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "PickPlaceSinkToCounter",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "PickPlaceToasterToCounter",
+      "group": "Relocation",
+      "split": "target"
+    },
+    {
+      "name": "CloseBlenderLid",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "CloseFridge",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "CloseToasterOvenDoor",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "OpenCabinet",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "OpenDrawer",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "OpenStandMixerHead",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "SlideDishwasherRack",
+      "group": "Container",
+      "split": "target"
+    },
+    {
+      "name": "TurnOffStove",
+      "group": "Rotation",
+      "split": "target"
+    },
+    {
+      "name": "TurnOnSinkFaucet",
+      "group": "Rotation",
+      "split": "target"
+    },
+    {
+      "name": "TurnOnStove",
+      "group": "Rotation",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnOffSinkFaucet",
+      "group": "Rotation",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnSinkSpout",
+      "group": "Rotation",
+      "split": "pretrain"
+    },
+    {
+      "name": "PreheatOven",
+      "group": "Rotation",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnOnToasterOven",
+      "group": "Rotation",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnOnElectricKettle",
+      "group": "Button",
+      "split": "target"
+    },
+    {
+      "name": "TurnOnMicrowave",
+      "group": "Button",
+      "split": "target"
+    },
+    {
+      "name": "TurnOffMicrowave",
+      "group": "Button",
+      "split": "pretrain"
+    },
+    {
+      "name": "StartCoffeeMachine",
+      "group": "Button",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnOnBlender",
+      "group": "Button",
+      "split": "pretrain"
+    },
+    {
+      "name": "OpenElectricKettleLid",
+      "group": "Button",
+      "split": "pretrain"
+    },
+    {
+      "name": "TurnOnToaster",
+      "group": "Button",
+      "split": "pretrain"
+    }
+  ]
+}

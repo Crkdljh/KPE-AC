@@ -1,0 +1,14 @@
+{
+  "openpi": {
+    "url": "https://github.com/robocasa-benchmark/openpi.git",
+    "commit": "5a6beda9ff99da30b4e1b59320f6a32971d7c397"
+  },
+  "robocasa": {
+    "url": "https://github.com/robocasa/robocasa.git",
+    "commit": "be22d659b02db8f6d7f3a3c3edc742934fdcbaae"
+  },
+  "robosuite": {
+    "url": "https://github.com/ARISE-Initiative/robosuite.git",
+    "commit": "232ce7d4a6ed89c949a9aba024a05c8c32fdd08b"
+  }
+}
