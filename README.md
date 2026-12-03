@@ -1,8 +1,9 @@
 <h1 align="center">KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models</h1>
 
 <p align="center">
-  <strong>Junhyuk Lee</strong> · <strong>Mangyu Kong</strong> · <strong>Sekwon Oh</strong> · <strong>Euntai Kim</strong><sup>*</sup><br>
-  Yonsei University &nbsp; · &nbsp; <sup>*</sup>Corresponding author
+  <strong>Junhyuk Lee</strong><sup>*</sup> · <strong>Mangyu Kong</strong><sup>*</sup> · <strong>Sekwon Oh</strong> · <strong>Euntai Kim</strong><sup>†</sup><br>
+  Yonsei University<br>
+  <sup>*</sup> These authors contributed equally. &nbsp; · &nbsp; <sup>†</sup> Corresponding author.
 </p>
 
 <p align="center">
