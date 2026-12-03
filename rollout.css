@@ -1,5 +1,8 @@
 /* RoboCasa task groups and synchronized execution-horizon traces. */
 .robo-gallery {
+  grid-template-columns:repeat(4,minmax(13rem,1fr));
+  grid-auto-flow:row;
+  row-gap:.85rem;
   margin-top:1.15rem;
   margin-bottom:.65rem;
 }
@@ -13,18 +16,31 @@
 }
 .robo-picker select:hover {border-color:#8294c1}
 .robo-picker .chevron {position:absolute;right:.52rem;top:50%;transform:translateY(-50%);color:var(--deep);pointer-events:none}
-.robo-trace {margin-top:.58rem}
-.robo-stats {display:flex;justify-content:space-between;gap:.25rem;color:var(--muted);font-size:.76rem}
-.robo-stats span {display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
-.robo-stats span::before {content:"";width:.73rem;height:0;border-top:2px solid #3656d9}
-.robo-stats .candidate-stat::before {border-top:2px dashed #a95316}
-.robo-stats strong {font:500 .79rem/1.25 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
-.robo-trace svg {display:block;width:100%;height:2.9rem;margin-top:.28rem;overflow:visible}
-.robo-trace path,.robo-trace line {fill:none;vector-effect:non-scaling-stroke}
-.trace-grid {stroke:#d6dee8;stroke-width:.8}
-.trace-candidate {stroke:#a95316;stroke-width:1.8;stroke-dasharray:3 2}
-.trace-selected {stroke:#3656d9;stroke-width:1.65}
-.trace-cursor {stroke:#34455c;stroke-width:1;stroke-dasharray:2 2}
+.robo-trace {
+  position:relative;min-width:0;padding:.7rem .72rem .55rem;
+  border:1px solid #d7dfe9;border-radius:.5rem;background:#f6f8fb;
+}
+.robo-trace.is-playing {border-color:#8fa4e7}
+.robo-stats {display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.robo-stats>div {display:flex;flex-direction:column;align-items:flex-start;gap:.1rem}
+.robo-stats span {display:flex;align-items:center;gap:.32rem;color:#465569;font-size:.76rem;font-weight:550;white-space:nowrap}
+.robo-stats span::before {content:"";width:.75rem;border-top:2px solid var(--blue)}
+.robo-stats .candidate-stat span::before {border-top:2px dashed #a35013}
+.robo-stats strong {font:500 1.4rem/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.candidate-stat strong {color:#874413}
+.selected-stat strong {color:var(--deep)}
+.horizon-plot {display:block;width:100%;height:auto;margin-top:.25rem;overflow:visible}
+.horizon-plot path,.trace-cursor {fill:none;vector-effect:non-scaling-stroke}
+.trace-grid path {stroke:#d6dee8;stroke-width:1}
+.trace-ticks {font:11px var(--mono);fill:#58677b}
+.trace-candidate {stroke:#a35013;stroke-width:1.8;stroke-dasharray:4 2.5}
+.trace-selected {stroke:var(--blue);stroke-width:1.8}
+.trace-cursor {stroke:#4e5c72;stroke-width:1.1;stroke-dasharray:2.5 2}
+.trace-candidate-point {fill:#fff;stroke:#a35013;stroke-width:1.8}
+.trace-selected-point {fill:var(--blue);stroke:#fff;stroke-width:.9}
+.step-stat {display:flex;justify-content:space-between;align-items:baseline;gap:.35rem;margin-top:.1rem;color:#546478;font-size:.77rem}
+.step-stat>span:last-child {font:500 .76rem/1.25 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.step-stat strong {color:var(--ink)}
 .robo-instruction {margin-top:.55rem;color:#354459;font-size:.94rem;line-height:1.45}
 .robo-explanation {max-width:87ch;color:var(--muted);font-size:.95rem;line-height:1.55}
 @media (max-width:740px) {

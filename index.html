@@ -97,14 +97,14 @@
       <article id="robocasa" class="experiment">
         <div class="experiment-title"><h3>RoboCasa</h3></div>
         <div class="suite-gallery robo-gallery" role="region" aria-label="Successful RoboCasa rollouts by task group" tabindex="0">
-          <figure class="robo-film">
+          <figure class="robo-film" data-trace="robo-relocation-trace">
             <div class="suite-heading"><h4>Relocation</h4></div>
             <div class="suite-screen">
               <video width="256" height="256" controls playsinline muted preload="none" poster="assets/rollout-poster.webp" src="assets/rollout.mp4" aria-label="RoboCasa Relocation recording" aria-describedby="robo-relocation-instruction"><a href="assets/rollout.mp4">Open recording</a></video>
             </div>
             <figcaption>
               <label class="robo-picker" hidden>
-                <select aria-label="Select a RoboCasa Relocation task">
+                <select aria-controls="robo-relocation-trace" aria-label="Select a RoboCasa Relocation task">
                   <option value="assets/rollout.mp4" data-poster="assets/rollout-poster.webp" data-instruction="Pick the candle from the counter and place it in the cabinet." data-steps="346" data-fps="20" data-stride="2" data-decisions="0:21:21 21:39:32 53:5:5 58:36:35 93:36:33 126:26:13 139:11:9 148:5:5 153:48:35 188:8:6 194:5:5 199:12:11 210:16:14 224:13:12 236:13:12 248:15:14 262:8:8 270:14:11 281:30:22 303:24:17 320:27:23 343:6:6">Counter to cabinet</option>
                   <option value="assets/coffee.mp4" data-poster="assets/coffee.webp" data-instruction="Pick the mug from the counter and place it under the coffee machine dispenser." data-steps="346" data-fps="20" data-stride="2" data-decisions="0:23:23 23:25:22 45:16:14 59:8:8 67:5:5 72:20:19 91:34:32 123:36:17 140:34:32 172:11:10 182:43:39 221:24:23 244:5:5 249:13:10 259:5:5 264:7:7 271:5:5 276:17:12 288:16:11 299:29:20 319:30:26 345:14:13">Set up a coffee mug</option>
                   <option value="assets/robocasa-gallery/NavigateKitchen.mp4" data-poster="assets/robocasa-gallery/NavigateKitchen.webp" data-instruction="Navigate to the fridge." data-steps="323" data-fps="20" data-stride="2" data-decisions="0:37:37 37:11:7 44:5:5 49:5:5 54:14:12 66:17:14 80:5:5 85:6:6 91:6:6 97:48:30 127:27:18 145:41:34 179:5:5 184:5:5 189:17:15 204:17:15 219:28:25 244:43:40 284:46:42">Navigate the kitchen</option>
@@ -116,25 +116,17 @@
                 <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
               </label>
               <noscript>Counter to cabinet</noscript>
-              <div class="robo-trace" hidden>
-                <div class="robo-stats"><span class="candidate-stat">Candidate <strong></strong></span><span class="selected-stat">Selected <strong></strong></span></div>
-                <svg role="img" viewBox="0 -2 200 54" preserveAspectRatio="none" aria-label="Candidate and selected execution horizons">
-                  <path class="trace-grid" d="M0 0H200 M0 25H200 M0 50H200"/>
-                  <path class="trace-candidate"/><path class="trace-selected"/>
-                  <line class="trace-cursor" y1="0" y2="50"/>
-                </svg>
-              </div>
               <p class="robo-instruction" id="robo-relocation-instruction">Pick the candle from the counter and place it in the cabinet.</p>
             </figcaption>
           </figure>
-          <figure class="robo-film">
+          <figure class="robo-film" data-trace="robo-container-trace">
             <div class="suite-heading"><h4>Container</h4></div>
             <div class="suite-screen">
               <video width="256" height="256" controls playsinline muted preload="none" poster="assets/robocasa-gallery/OpenCabinet.webp" src="assets/robocasa-gallery/OpenCabinet.mp4" aria-label="RoboCasa Container recording" aria-describedby="robo-container-instruction"><a href="assets/robocasa-gallery/OpenCabinet.mp4">Open recording</a></video>
             </div>
             <figcaption>
               <label class="robo-picker" hidden>
-                <select aria-label="Select a RoboCasa Container task">
+                <select aria-controls="robo-container-trace" aria-label="Select a RoboCasa Container task">
                   <option value="assets/robocasa-gallery/OpenCabinet.mp4" data-poster="assets/robocasa-gallery/OpenCabinet.webp" data-instruction="Open the cabinet door." data-steps="331" data-fps="20" data-stride="2" data-decisions="0:28:28 28:6:6 34:12:11 45:46:41 86:36:33 119:13:9 128:11:9 137:6:6 143:6:6 149:5:5 154:9:8 162:13:10 172:22:13 185:10:9 194:11:9 203:21:19 222:42:38 260:22:15 275:14:12 287:17:15 302:26:24 326:21:19">Open cabinet</option>
                   <option value="assets/robocasa-gallery/CloseBlenderLid.mp4" data-poster="assets/robocasa-gallery/CloseBlenderLid.webp" data-instruction="Close the lid blender by securely placing the lid on top." data-steps="461" data-fps="20" data-stride="2" data-decisions="0:13:13 13:5:5 18:11:10 28:9:9 37:29:28 65:24:22 87:15:15 102:22:21 123:32:31 154:9:7 161:5:5 166:11:10 176:26:23 199:11:10 209:5:5 214:5:5 219:15:10 229:9:8 237:5:5 242:27:23 265:6:6 271:9:8 279:5:5 284:5:5 289:37:34 323:34:32 355:42:38 393:23:21 414:5:5 419:28:25 444:26:24">Close blender lid</option>
                   <option value="assets/robocasa-gallery/CloseFridge.mp4" data-poster="assets/robocasa-gallery/CloseFridge.webp" data-instruction="Close the fridge door." data-steps="366" data-fps="20" data-stride="2" data-decisions="0:5:5 5:5:5 10:12:8 18:48:19 37:31:13 50:48:27 77:25:11 88:41:37 125:31:27 152:33:27 179:32:24 203:5:5 208:8:7 215:19:16 231:45:38 269:41:36 305:19:17 322:30:28 350:5:5 355:5:5 360:5:5 365:5:5">Close fridge</option>
@@ -146,25 +138,17 @@
                 <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
               </label>
               <noscript>Open cabinet</noscript>
-              <div class="robo-trace" hidden>
-                <div class="robo-stats"><span class="candidate-stat">Candidate <strong></strong></span><span class="selected-stat">Selected <strong></strong></span></div>
-                <svg role="img" viewBox="0 -2 200 54" preserveAspectRatio="none" aria-label="Candidate and selected execution horizons">
-                  <path class="trace-grid" d="M0 0H200 M0 25H200 M0 50H200"/>
-                  <path class="trace-candidate"/><path class="trace-selected"/>
-                  <line class="trace-cursor" y1="0" y2="50"/>
-                </svg>
-              </div>
               <p class="robo-instruction" id="robo-container-instruction">Open the cabinet door.</p>
             </figcaption>
           </figure>
-          <figure class="robo-film">
+          <figure class="robo-film" data-trace="robo-rotation-trace">
             <div class="suite-heading"><h4>Rotation</h4></div>
             <div class="suite-screen">
               <video width="256" height="256" controls playsinline muted preload="none" poster="assets/stove.webp" src="assets/stove.mp4" aria-label="RoboCasa Rotation recording" aria-describedby="robo-rotation-instruction"><a href="assets/stove.mp4">Open recording</a></video>
             </div>
             <figcaption>
               <label class="robo-picker" hidden>
-                <select aria-label="Select a RoboCasa Rotation task">
+                <select aria-controls="robo-rotation-trace" aria-label="Select a RoboCasa Rotation task">
                   <option value="assets/stove.mp4" data-poster="assets/stove.webp" data-instruction="Turn on the rear left burner of the stove." data-steps="399" data-fps="20" data-stride="2" data-decisions="0:13:13 13:37:35 48:33:26 74:5:5 79:29:26 105:10:9 114:34:27 141:7:6 147:7:7 154:8:8 162:14:13 175:39:36 211:36:30 241:12:9 250:42:17 267:46:19 286:45:39 325:8:7 332:48:41 373:16:14 387:10:9 396:46:40">Turn on stove</option>
                   <option value="assets/robocasa-gallery/PreheatOven.mp4" data-poster="assets/robocasa-gallery/PreheatOven.webp" data-instruction="Preheat the oven by turning the temperature knob." data-steps="282" data-fps="20" data-stride="2" data-decisions="0:11:11 11:18:15 26:47:39 65:19:18 83:5:5 88:40:38 126:5:5 131:28:25 156:45:37 193:17:12 205:6:6 211:10:10 221:11:11 232:28:27 259:5:5 264:49:45">Preheat oven</option>
                   <option value="assets/robocasa-gallery/TurnOffSinkFaucet.mp4" data-poster="assets/robocasa-gallery/TurnOffSinkFaucet.webp" data-instruction="Turn off the sink faucet." data-steps="146" data-fps="20" data-stride="2" data-decisions="0:5:5 5:5:5 10:5:5 15:11:10 25:46:39 64:38:34 98:23:21 119:47:44">Turn off sink faucet</option>
@@ -176,25 +160,17 @@
                 <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
               </label>
               <noscript>Turn on stove</noscript>
-              <div class="robo-trace" hidden>
-                <div class="robo-stats"><span class="candidate-stat">Candidate <strong></strong></span><span class="selected-stat">Selected <strong></strong></span></div>
-                <svg role="img" viewBox="0 -2 200 54" preserveAspectRatio="none" aria-label="Candidate and selected execution horizons">
-                  <path class="trace-grid" d="M0 0H200 M0 25H200 M0 50H200"/>
-                  <path class="trace-candidate"/><path class="trace-selected"/>
-                  <line class="trace-cursor" y1="0" y2="50"/>
-                </svg>
-              </div>
               <p class="robo-instruction" id="robo-rotation-instruction">Turn on the rear left burner of the stove.</p>
             </figcaption>
           </figure>
-          <figure class="robo-film">
+          <figure class="robo-film" data-trace="robo-button-trace">
             <div class="suite-heading"><h4>Button</h4></div>
             <div class="suite-screen">
               <video width="256" height="256" controls playsinline muted preload="none" poster="assets/robocasa-gallery/TurnOnMicrowave.webp" src="assets/robocasa-gallery/TurnOnMicrowave.mp4" aria-label="RoboCasa Button recording" aria-describedby="robo-button-instruction"><a href="assets/robocasa-gallery/TurnOnMicrowave.mp4">Open recording</a></video>
             </div>
             <figcaption>
               <label class="robo-picker" hidden>
-                <select aria-label="Select a RoboCasa Button task">
+                <select aria-controls="robo-button-trace" aria-label="Select a RoboCasa Button task">
                   <option value="assets/robocasa-gallery/TurnOnMicrowave.mp4" data-poster="assets/robocasa-gallery/TurnOnMicrowave.webp" data-instruction="Press the start button on the microwave." data-steps="291" data-fps="20" data-stride="2" data-decisions="0:12:12 12:7:6 18:37:17 35:10:7 42:30:26 68:5:5 73:7:7 80:16:14 94:9:8 102:37:35 137:14:11 148:44:29 177:15:14 191:9:8 199:5:5 204:13:11 215:22:18 233:25:17 250:19:15 265:6:6 271:6:6 277:21:19">Turn on microwave</option>
                   <option value="assets/robocasa-gallery/OpenElectricKettleLid.mp4" data-poster="assets/robocasa-gallery/OpenElectricKettleLid.webp" data-instruction="Press the button to open the lid of the electric kettle." data-steps="122" data-fps="20" data-stride="2" data-decisions="0:47:47 47:28:24 71:13:11 82:6:6 88:38:34">Open electric kettle lid</option>
                   <option value="assets/robocasa-gallery/StartCoffeeMachine.mp4" data-poster="assets/robocasa-gallery/StartCoffeeMachine.webp" data-instruction="Press the button on the coffee machine to serve coffee." data-steps="150" data-fps="20" data-stride="2" data-decisions="0:27:27 27:5:5 32:5:5 37:48:45 82:7:7 89:31:26 115:25:19 134:14:13 147:16:14">Start coffee machine</option>
@@ -206,19 +182,75 @@
                 <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
               </label>
               <noscript>Turn on microwave</noscript>
-              <div class="robo-trace" hidden>
-                <div class="robo-stats"><span class="candidate-stat">Candidate <strong></strong></span><span class="selected-stat">Selected <strong></strong></span></div>
-                <svg role="img" viewBox="0 -2 200 54" preserveAspectRatio="none" aria-label="Candidate and selected execution horizons">
-                  <path class="trace-grid" d="M0 0H200 M0 25H200 M0 50H200"/>
-                  <path class="trace-candidate"/><path class="trace-selected"/>
-                  <line class="trace-cursor" y1="0" y2="50"/>
-                </svg>
-              </div>
               <p class="robo-instruction" id="robo-button-instruction">Press the start button on the microwave.</p>
             </figcaption>
           </figure>
+          <figure class="robo-trace" id="robo-relocation-trace" hidden>
+            <figcaption class="sr-only">Relocation execution horizon in actions</figcaption>
+            <div class="robo-stats">
+              <div class="candidate-stat"><span>KPE candidate</span><strong></strong></div>
+              <div class="selected-stat"><span>Selected</span><strong></strong></div>
+            </div>
+            <svg class="horizon-plot" role="img" viewBox="0 0 228 105" aria-label="Candidate and selected execution horizons">
+              <g class="trace-grid"><path d="M23 9H221 M23 45H221 M23 81H221"/></g>
+              <g class="trace-ticks" text-anchor="end"><text x="17" y="13">50</text><text x="17" y="49">25</text><text x="17" y="85">0</text></g>
+              <g class="trace-ticks"><text x="23" y="99">0</text><text class="trace-mid" x="122" y="99" text-anchor="middle"></text><text class="trace-end" x="221" y="99" text-anchor="end"></text></g>
+              <path class="trace-candidate"/><path class="trace-selected"/>
+              <line class="trace-cursor" y1="6" y2="81"/>
+              <circle class="trace-candidate-point" r="4.1"/><circle class="trace-selected-point" r="2.8"/>
+            </svg>
+            <div class="step-stat"><span>Environment step</span><span><strong>0</strong> / <span class="step-limit"></span></span></div>
+          </figure>
+          <figure class="robo-trace" id="robo-container-trace" hidden>
+            <figcaption class="sr-only">Container execution horizon in actions</figcaption>
+            <div class="robo-stats">
+              <div class="candidate-stat"><span>KPE candidate</span><strong></strong></div>
+              <div class="selected-stat"><span>Selected</span><strong></strong></div>
+            </div>
+            <svg class="horizon-plot" role="img" viewBox="0 0 228 105" aria-label="Candidate and selected execution horizons">
+              <g class="trace-grid"><path d="M23 9H221 M23 45H221 M23 81H221"/></g>
+              <g class="trace-ticks" text-anchor="end"><text x="17" y="13">50</text><text x="17" y="49">25</text><text x="17" y="85">0</text></g>
+              <g class="trace-ticks"><text x="23" y="99">0</text><text class="trace-mid" x="122" y="99" text-anchor="middle"></text><text class="trace-end" x="221" y="99" text-anchor="end"></text></g>
+              <path class="trace-candidate"/><path class="trace-selected"/>
+              <line class="trace-cursor" y1="6" y2="81"/>
+              <circle class="trace-candidate-point" r="4.1"/><circle class="trace-selected-point" r="2.8"/>
+            </svg>
+            <div class="step-stat"><span>Environment step</span><span><strong>0</strong> / <span class="step-limit"></span></span></div>
+          </figure>
+          <figure class="robo-trace" id="robo-rotation-trace" hidden>
+            <figcaption class="sr-only">Rotation execution horizon in actions</figcaption>
+            <div class="robo-stats">
+              <div class="candidate-stat"><span>KPE candidate</span><strong></strong></div>
+              <div class="selected-stat"><span>Selected</span><strong></strong></div>
+            </div>
+            <svg class="horizon-plot" role="img" viewBox="0 0 228 105" aria-label="Candidate and selected execution horizons">
+              <g class="trace-grid"><path d="M23 9H221 M23 45H221 M23 81H221"/></g>
+              <g class="trace-ticks" text-anchor="end"><text x="17" y="13">50</text><text x="17" y="49">25</text><text x="17" y="85">0</text></g>
+              <g class="trace-ticks"><text x="23" y="99">0</text><text class="trace-mid" x="122" y="99" text-anchor="middle"></text><text class="trace-end" x="221" y="99" text-anchor="end"></text></g>
+              <path class="trace-candidate"/><path class="trace-selected"/>
+              <line class="trace-cursor" y1="6" y2="81"/>
+              <circle class="trace-candidate-point" r="4.1"/><circle class="trace-selected-point" r="2.8"/>
+            </svg>
+            <div class="step-stat"><span>Environment step</span><span><strong>0</strong> / <span class="step-limit"></span></span></div>
+          </figure>
+          <figure class="robo-trace" id="robo-button-trace" hidden>
+            <figcaption class="sr-only">Button execution horizon in actions</figcaption>
+            <div class="robo-stats">
+              <div class="candidate-stat"><span>KPE candidate</span><strong></strong></div>
+              <div class="selected-stat"><span>Selected</span><strong></strong></div>
+            </div>
+            <svg class="horizon-plot" role="img" viewBox="0 0 228 105" aria-label="Candidate and selected execution horizons">
+              <g class="trace-grid"><path d="M23 9H221 M23 45H221 M23 81H221"/></g>
+              <g class="trace-ticks" text-anchor="end"><text x="17" y="13">50</text><text x="17" y="49">25</text><text x="17" y="85">0</text></g>
+              <g class="trace-ticks"><text x="23" y="99">0</text><text class="trace-mid" x="122" y="99" text-anchor="middle"></text><text class="trace-end" x="221" y="99" text-anchor="end"></text></g>
+              <path class="trace-candidate"/><path class="trace-selected"/>
+              <line class="trace-cursor" y1="6" y2="81"/>
+              <circle class="trace-candidate-point" r="4.1"/><circle class="trace-selected-point" r="2.8"/>
+            </svg>
+            <div class="step-stat"><span>Environment step</span><span><strong>0</strong> / <span class="step-limit"></span></span></div>
+          </figure>
         </div>
-        <p class="robo-explanation">Each video shows a successful rollout of π₀.₅ with KPE-AC. The dashed orange line shows the candidate horizon from KPE. The blue line shows how many actions the policy selects after checking Cross-Chunk Consistency. Both traces use the same 0–50 action scale, and the cursor follows the video.</p>
+        <p class="robo-explanation">Each video shows a successful π₀.₅ + KPE-AC rollout. Play or scrub a video to follow its execution horizon in the chart below. The dashed orange line shows the KPE candidate in actions, and the blue line shows the prefix selected after the Cross-Chunk Consistency check.</p>
         <div class="table-title"><h4>RoboCasa success rates</h4></div>
         <div class="table-scroll" role="region" aria-label="RoboCasa success" tabindex="0"><table><caption class="sr-only">RoboCasa success</caption><thead><tr><th scope="col">Method</th><th scope="col">Relocation</th><th scope="col">Container</th><th scope="col">Rotation</th><th scope="col">Button</th><th scope="col">Overall</th></tr></thead><tbody>
 <tr><th scope="row">Fixed h = 5</th><td>54.10<span class="sd"> ± 0.87</span></td><td>46.48<span class="sd"> ± 0.72</span></td><td>40.38<span class="sd"> ± 5.67</span></td><td>22.38<span class="sd"> ± 2.14</span></td><td>40.83<span class="sd"> ± 1.16</span></td></tr>

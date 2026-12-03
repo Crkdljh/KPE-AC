@@ -6,26 +6,33 @@ for (const film of document.querySelectorAll('.robo-film')) {
   const video = film.querySelector('video');
   const picker = film.querySelector('select');
   const instruction = film.querySelector('.robo-instruction');
-  const trace = film.querySelector('.robo-trace');
+  const trace = byId(film.dataset.trace);
   const chart = trace.querySelector('svg');
   const cursor = chart.querySelector('.trace-cursor');
+  const candidatePoint = chart.querySelector('.trace-candidate-point');
+  const selectedPoint = chart.querySelector('.trace-selected-point');
   const candidateValue = trace.querySelector('.candidate-stat strong');
   const selectedValue = trace.querySelector('.selected-stat strong');
+  const stepValue = trace.querySelector('.step-stat strong');
   let queries = [];
   let steps, fps, stride;
   let lastStep = -1;
   let lastQuery = -1;
 
   function x(step) {
-    return 200 * step / Math.max(1, steps - 1);
+    return 23 + 198 * step / Math.max(1, steps - 1);
+  }
+
+  function y(horizon) {
+    return 81 - 72 * horizon / 50;
   }
 
   function tracePath(key) {
-    let path = 'M0 ' + (50 - queries[0][key]);
+    let path = 'M23 ' + y(queries[0][key]);
     for (const query of queries.slice(1)) {
-      path += ' H' + x(query.step).toFixed(2) + ' V' + (50 - query[key]);
+      path += ' H' + x(query.step).toFixed(2) + ' V' + y(query[key]).toFixed(2);
     }
-    return path + ' H200';
+    return path + ' H221';
   }
 
   function followVideo(time) {
@@ -34,13 +41,19 @@ for (const film of document.querySelectorAll('.robo-film')) {
     const step = Math.min(frame * stride, steps - 1);
     if (step === lastStep) return;
     lastStep = step;
-    cursor.setAttribute('x1', x(step));
-    cursor.setAttribute('x2', x(step));
+    stepValue.textContent = step;
+    const position = x(step);
+    cursor.setAttribute('x1', position);
+    cursor.setAttribute('x2', position);
+    candidatePoint.setAttribute('cx', position);
+    selectedPoint.setAttribute('cx', position);
     let index = 0;
     while (index + 1 < queries.length && queries[index + 1].step <= step) index++;
     if (index !== lastQuery) {
       candidateValue.textContent = queries[index].candidate;
       selectedValue.textContent = queries[index].selected;
+      candidatePoint.setAttribute('cy', y(queries[index].candidate));
+      selectedPoint.setAttribute('cy', y(queries[index].selected));
       lastQuery = index;
     }
   }
@@ -68,12 +81,18 @@ for (const film of document.querySelectorAll('.robo-film')) {
     if (!queries.length) return;
     chart.querySelector('.trace-candidate').setAttribute('d', tracePath('candidate'));
     chart.querySelector('.trace-selected').setAttribute('d', tracePath('selected'));
+    chart.querySelector('.trace-mid').textContent = Math.round((steps - 1) / 2);
+    chart.querySelector('.trace-end').textContent = steps - 1;
+    trace.querySelector('.step-limit').textContent = steps - 1;
     chart.setAttribute('aria-label', 'Candidate and selected horizons for ' + task.textContent + ' across ' + steps + ' environment steps');
     followVideo(0);
   }
 
   picker.addEventListener('change', selectRollout);
   video.addEventListener('seeked', () => followVideo(video.currentTime));
+  video.addEventListener('playing', () => trace.classList.add('is-playing'));
+  video.addEventListener('pause', () => trace.classList.remove('is-playing'));
+  video.addEventListener('emptied', () => trace.classList.remove('is-playing'));
   if (video.requestVideoFrameCallback) {
     const onFrame = (_, frame) => {
       followVideo(frame.mediaTime);
@@ -178,9 +197,13 @@ for (const item of media) {
   });
 }
 const galleryVisibility = new IntersectionObserver(entries => {
-  for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  for (const entry of entries) {
+    if (entry.isIntersecting) continue;
+    if (entry.target instanceof HTMLVideoElement) entry.target.pause();
+    else for (const item of entry.target.querySelectorAll('video')) item.pause();
+  }
 });
-for (const item of document.querySelectorAll('.gallery-film video, .suite-film video, .robo-film video')) galleryVisibility.observe(item);
+for (const item of document.querySelectorAll('.gallery-film video, .suite-film video, .robo-gallery')) galleryVisibility.observe(item);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     for (const item of media) item.pause();
