@@ -63,7 +63,6 @@ for (const film of document.querySelectorAll('.robo-film')) {
     const data = task.dataset;
     instruction.textContent = data.instruction;
     if (video.getAttribute('src') !== task.value) {
-      video.pause();
       video.poster = data.poster;
       video.src = task.value;
       video.querySelector('a').href = task.value;
@@ -153,37 +152,63 @@ async function ensureSeekable(element) {
   try { await copy.ready; } catch { localMediaCopies.delete(source); return; }
   if (element.currentSrc !== source || (element.src && element.src !== source)) return;
   const time = element.currentTime;
-  const playing = !element.paused;
   element.addEventListener('loadedmetadata', () => {
     if (element.currentSrc !== copy.url) return;
     if (time > 0) element.currentTime = time;
-    if (playing && !document.hidden && element.getBoundingClientRect().bottom > 0 &&
-        element.getBoundingClientRect().top < innerHeight) element.play().catch(() => {});
   }, {once:true});
   element.src = copy.url;
   element.load();
 }
-const media = [...document.querySelectorAll('video')];
-for (const item of media) {
-  item.addEventListener('canplay', () => ensureSeekable(item));
-  item.addEventListener('play', () => {
-    if (item.readyState >= 2) ensureSeekable(item);
-    for (const other of media) if (other !== item && !other.paused) other.pause();
+for (const video of document.querySelectorAll('video')) {
+  const visible = new Set();
+  let userPaused = false;
+  let visibilityPause = false;
+
+  // The markup enables native autoplay without JavaScript. Here the viewport
+  // controls playback so a paused clip stays paused when the reader returns.
+  video.autoplay = false;
+  if (video.closest('#real-world')) {
+    video.defaultPlaybackRate = 2;
+    video.playbackRate = 2;
+  }
+
+  function syncPlayback() {
+    if (document.hidden || visible.size === 0) {
+      if (!video.paused) {
+        visibilityPause = true;
+        video.pause();
+      }
+    } else if (!userPaused && video.paused && !video.ended) {
+      video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+    }
+  }
+
+  video.addEventListener('pause', () => {
+    if (!visibilityPause && !video.ended) userPaused = true;
+    visibilityPause = false;
   });
+  video.addEventListener('play', () => {
+    userPaused = false;
+    if (video.readyState >= 2) ensureSeekable(video);
+  });
+  video.addEventListener('loadstart', () => {
+    visibilityPause = false;
+    syncPlayback();
+  });
+  video.addEventListener('canplay', () => ensureSeekable(video));
+  document.addEventListener('visibilitychange', syncPlayback);
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .01) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    syncPlayback();
+  }, {threshold:.01});
+  observer.observe(video);
+  const traceId = video.closest('.robo-film')?.dataset.trace;
+  if (traceId) observer.observe(byId(traceId));
 }
-const galleryVisibility = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) continue;
-    if (entry.target instanceof HTMLVideoElement) entry.target.pause();
-    else for (const item of entry.target.querySelectorAll('video')) item.pause();
-  }
-});
-for (const item of document.querySelectorAll('.gallery-film video, .suite-film video, .robo-gallery')) galleryVisibility.observe(item);
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    for (const item of media) item.pause();
-  }
-});
 
 const modelPicker = byId('libero-backbone');
 function updateBackbone() {
@@ -213,7 +238,6 @@ for (const film of document.querySelectorAll('.suite-film')) {
     film.querySelector('.task-display').textContent = 'Task ' + task.dataset.id;
     caption.textContent = task.textContent;
     if (video.getAttribute('src') !== task.value) {
-      video.pause();
       video.poster = task.dataset.poster;
       video.src = task.value;
       video.querySelector('a').href = task.value;
