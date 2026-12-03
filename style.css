@@ -57,6 +57,8 @@ h1 {font-weight:630;font-size:clamp(2.05rem,3.7vw,3.9rem);line-height:1.07;lette
 .resources {display:flex;flex-wrap:wrap;justify-content:center;gap:.57rem;margin-top:.95rem}
 .resource {display:inline-flex;align-items:center;justify-content:center;gap:.46rem;border:1px solid #dbe1e9;border-radius:99px;color:#3d4b5e;background:#eef1f6;line-height:1;padding:.48rem .64rem .48rem .82rem;font-size:.9rem;font-weight:600;white-space:nowrap}
 .resource .icon {width:1rem;height:1rem}
+.resource[href] {padding-inline:1rem;color:white;background:var(--deep);border-color:var(--deep)}
+.resource[href]:hover,.resource[href]:focus-visible {background:var(--blue);border-color:var(--blue)}
 .resource span {background:#fff;border:1px solid #dfe4ec;color:#586577;font:500 .72rem/1 var(--mono);padding:.23rem .43rem;border-radius:99px}
 .abstract-band .wrap {border-block:1px solid var(--line)}
 .abstract-text {padding-block:clamp(2rem,3.6vw,3.3rem)}
