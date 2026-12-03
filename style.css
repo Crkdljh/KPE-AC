@@ -51,9 +51,10 @@ h1 {font-weight:630;font-size:clamp(2.05rem,3.7vw,3.9rem);line-height:1.07;lette
 .project-name {white-space:nowrap}
 .authors {display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.35rem;margin-top:1rem;font-size:1.04rem;font-weight:550;letter-spacing:-.018em}
 .authors>span {white-space:nowrap}
+.author-homepage {color:var(--deep);text-decoration:underline;text-underline-offset:.17em}
 .authors sup {color:var(--blue);font-size:.7rem;line-height:0;vertical-align:super}
 .affiliation {margin-top:.25rem;font-size:.94rem;color:var(--muted)}
-.corresponding {color:var(--subtle);font-size:.87em;white-space:nowrap}
+.author-notes {display:flex;flex-wrap:wrap;justify-content:center;gap:.12rem 1rem;margin-top:.2rem;color:var(--subtle);font-size:.82rem}
 .resources {display:flex;flex-wrap:wrap;justify-content:center;gap:.57rem;margin-top:.95rem}
 .resource {display:inline-flex;align-items:center;justify-content:center;gap:.46rem;border:1px solid #dbe1e9;border-radius:99px;color:#3d4b5e;background:#eef1f6;line-height:1;padding:.48rem .64rem .48rem .82rem;font-size:.9rem;font-weight:600;white-space:nowrap}
 .resource .icon {width:1rem;height:1rem}
