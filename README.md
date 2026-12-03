@@ -17,17 +17,126 @@
 
 ## Overview
 
-**How many actions should a robot execute before looking again?** A vision-language-action policy can generate a whole sequence of actions in one query. KPE-AC looks inside that generation process to decide how much of the sequence the robot should follow.
+KPE-AC chooses how many actions a vision-language-action policy executes before looking at the scene again. This repository contains the KPE-AC controller, a π₀.₅ policy server, and a RoboCasa evaluator. Start with the CPU tests, then run a simulated episode to inspect how the execution horizon changes at each policy query.
 
-1. **Read the current chunk.** Late corrections along the denoising path reveal which predicted actions are still changing. KPE-AC uses this signal to select a candidate execution horizon.
-2. **Check the previous plan.** Cross-Chunk Consistency compares the actions that two consecutive plans predict for the same future time steps. If the plans diverge, the robot can reobserve sooner.
+## Quick start
 
-<details>
-<summary><strong>See how KPE and Cross-Chunk Consistency select the horizon</strong></summary>
+The controller tests run on a CPU with Python and NumPy.
 
-<img src="assets/readme/method.png" width="920" alt="Two stages of KPE-AC. The first computes action-wise correction energy over late denoising steps. The second checks overlapping predictions to choose the executed prefix.">
+```bash
+git clone https://github.com/CrookdGenius/KPE-AC.git
+cd KPE-AC/supplementary
+python3 -m venv .venv-controller
+source .venv-controller/bin/activate
+python -m pip install numpy
+PYTHONPATH=code python -m unittest discover -s code/tests -v
+deactivate
+```
 
-</details>
+The seven tests should finish with `OK`. They cover cases such as a constant-velocity chunk retaining all 50 actions and disagreement between consecutive chunks shortening execution to the five-action minimum.
+
+## Prepare RoboCasa and the checkpoint
+
+Run the simulator on Linux with Python 3.11, an NVIDIA GPU, and EGL. From `supplementary/`, follow the first two sections of the setup guide to clone the pinned OpenPI, RoboCasa, and robosuite revisions and install them in the same environment. The guide includes the CUDA 12 setup used for the x86-64 integration check. [Environment setup](supplementary/docs/SETUP.md#1-source-dependencies) · [Dependency revisions](supplementary/configs/dependencies.json)
+
+RoboCasa renders the camera observations during each rollout. The inputs to download are the kitchen assets and a pretrained π₀.₅ checkpoint. With the simulator environment active, run these commands from `supplementary/`. [Public RoboCasa checkpoint](https://huggingface.co/robocasa/robocasa365_checkpoints/tree/main/pi05_pretrain_human300/multitask_learning/75000)
+
+```bash
+python -m robocasa.scripts.setup_macros
+python -m robocasa.scripts.download_kitchen_assets
+
+checkpoint=pi05_pretrain_human300/multitask_learning/75000
+huggingface-cli download robocasa/robocasa365_checkpoints \
+  --include "$checkpoint/_CHECKPOINT_METADATA" "$checkpoint/assets/*" "$checkpoint/params/**" \
+  --local-dir checkpoints
+```
+
+Keep the model weights and action normalization statistics together under `75000/`. The policy server loads them when it starts.
+
+```text
+supplementary/
+├── third_party/
+│   ├── openpi/                # Includes the simulator environment at .venv/
+│   ├── robocasa/
+│   └── robosuite/
+└── checkpoints/pi05_pretrain_human300/multitask_learning/75000/
+    ├── _CHECKPOINT_METADATA
+    ├── assets/norm_stats.json
+    └── params/
+```
+
+## Run the evaluation
+
+Open **two terminals** in `KPE-AC/supplementary/` and run this block in both. The policy server and simulator communicate locally on port `8000`.
+
+```bash
+source third_party/openpi/.venv/bin/activate
+export PYTHONPATH="$PWD/code:$PWD/third_party/openpi/src:$PWD/third_party/openpi/packages/openpi-client/src:$PWD/third_party/robocasa:$PWD/third_party/robosuite"
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl XLA_PYTHON_CLIENT_PREALLOCATE=false
+```
+
+**Terminal 1 · Start the policy server**
+
+```bash
+python -m kpe_ac.serve \
+  --checkpoint checkpoints/pi05_pretrain_human300/multitask_learning/75000
+```
+
+**Terminal 2 · Try one episode**
+
+```bash
+python -m kpe_ac.evaluate --task CoffeeSetupMug --episodes 1 \
+  --max-steps 20 --output outputs/smoke
+```
+
+The 20-step run checks the model and simulator connection. To inspect horizon decisions for an entire episode, omit `--max-steps 20` and use a new output directory.
+
+**Terminal 2 · Evaluate all 28 tasks**
+
+After the short run, restart the server in Terminal 1 to reset its random stream. Leave that server running through all 28 tasks. The default configuration runs 50 episodes per task with environment seed 7. Each evaluation creates a fresh output directory. [Task list and configuration](supplementary/configs/robocasa_ours.json)
+
+```bash
+python -m kpe_ac.evaluate --output outputs/robocasa_ours
+python code/aggregate_results.py \
+  --episodes outputs/robocasa_ours/episodes.csv \
+  --output outputs/robocasa_ours/summary.json
+```
+
+## Read the outputs
+
+| File | What to look for |
+| --- | --- |
+| `config.json` | Effective task list, environment seed, and episode settings for this run. |
+| `episodes.csv` | One row per episode. `success` is 0 or 1. `environment_steps` counts executed actions and `policy_queries` counts model calls. |
+| `decisions.jsonl` | One record per query. Compare `kpe_horizon` with `selected_horizon` at a given `environment_step` to see when cross-chunk consistency shortened a plan. |
+| `summary.json` | The aggregation command writes per-group and overall `success_rate_pct` and `generated_chunks_per_100_steps`. |
+
+This example prints the two horizons side by side for each query in the short run.
+
+```bash
+python - <<'PY'
+import json
+
+with open('outputs/smoke/decisions.jsonl') as log:
+    for line in log:
+        decision = json.loads(line)
+        step = decision['environment_step']
+        candidate = decision['kpe_horizon']
+        selected = decision['selected_horizon']
+        print(f"step {step:3d}   KPE {candidate:2d}   selected {selected:2d}")
+PY
+```
+
+## Code layout
+
+| Path | Responsibility |
+| --- | --- |
+| [supplementary/code/kpe_ac/flow.py](supplementary/code/kpe_ac/flow.py) | Generates a chunk and records action-wise corrections during denoising. |
+| [supplementary/code/kpe_ac/controller.py](supplementary/code/kpe_ac/controller.py) | Selects the KPE candidate horizon and checks the overlap with the previous chunk. |
+| [supplementary/code/kpe_ac/policy.py](supplementary/code/kpe_ac/policy.py) · [serve.py](supplementary/code/kpe_ac/serve.py) | Wrap the pretrained policy and serve actions and diagnostics over WebSocket. |
+| [supplementary/code/kpe_ac/evaluate.py](supplementary/code/kpe_ac/evaluate.py) | Runs each task, executes the selected actions, and logs episodes and decisions. |
+| [supplementary/code/aggregate_results.py](supplementary/code/aggregate_results.py) | Validates the episode records and computes success rates and query counts. |
+| [supplementary/configs/](supplementary/configs) · [supplementary/docs/](supplementary/docs) | Task splits, rollout settings, pinned dependency revisions, setup, and evaluation protocol. |
 
 ## RoboCasa results
 
@@ -136,21 +245,6 @@
 </table>
 
 </details>
-
-## Run the RoboCasa code
-
-From the repository root, run the controller tests in a Python environment with NumPy installed.
-
-```bash
-cd supplementary
-PYTHONPATH=code python -m unittest discover -s code/tests -v
-```
-
-| To… | Start here |
-| :--- | :--- |
-| Set up the simulator and checkpoint | [Installation and dependencies](supplementary/docs/SETUP.md) |
-| Inspect the generation and horizon selection code | [Flow sampler](supplementary/code/kpe_ac/flow.py) · [Execution-horizon controller](supplementary/code/kpe_ac/controller.py) |
-| Run a rollout or the 28-task evaluation | [RoboCasa evaluation guide](supplementary/README.md) · [Task configuration](supplementary/configs/robocasa_ours.json) |
 
 ## Citation
 
