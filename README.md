@@ -31,21 +31,19 @@
 
 </details>
 
-## Results
+## RoboCasa results
 
-Success rates (%) with **π₀.₅**. Simulation entries are means across three seeds with 50 episodes per task per seed. On the SO-101 robot, Pick-and-Place pools 60 trials per method and Target Placement pools 36.
+The RoboCasa evaluation uses **π₀.₅ + KPE-AC** on 28 tasks, with 50 episodes per task and environment seed 7. The policy completed **691 of 1,400 episodes (49.36%)**.
 
-| Benchmark | Task or suite | AutoHorizon | KPE-AC |
-| :--- | :--- | ---: | ---: |
-| RoboCasa | Overall · 28 tasks | 45.90 | **49.62** |
-| LIBERO | Spatial | 98.77 | **99.33** |
-| LIBERO | Object | 99.17 | **99.33** |
-| LIBERO | Goal | 97.20 | **98.00** |
-| LIBERO | Long | 91.17 | **95.07** |
-| SO-101 | Pick-and-Place | 41.67 | **55.00** |
-| SO-101 | Target Placement | 50.00 | **63.89** |
+| Task group | Successful episodes | Success rate |
+| :--- | ---: | ---: |
+| Relocation | 227 / 350 | 64.86% |
+| Container | 212 / 350 | 60.57% |
+| Rotation | 148 / 350 | 42.29% |
+| Button | 104 / 350 | 29.71% |
+| **Overall** | **691 / 1,400** | **49.36%** |
 
-The paper also reports fixed-horizon and AAC baselines, variability across seeds, and LIBERO results for π₀ and GR00T N1.5. [Full results in the paper](paper/KPE-AC.pdf)
+Each group contains seven tasks. These counts come from the recorded run accompanying the submitted code. The paper also reports means across three seeds and comparisons with fixed and adaptive horizons. [Evaluation configuration](supplementary/configs/robocasa_ours.json) · [Aggregation script](supplementary/code/aggregate_results.py) · [Full benchmark results](paper/KPE-AC.pdf)
 
 ## Run the RoboCasa code
 
