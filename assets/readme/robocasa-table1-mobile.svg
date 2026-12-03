@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="728" viewBox="0 0 460 728" role="img">
+  <title>Table 1. Success rates on 28 RoboCasa tasks</title>
+  <desc>Mean and standard deviation across three environment seeds. Bold means mark the best result per task group and underlined means the second best.</desc>
+  <style>
+  svg {color-scheme:light dark;--paper:#ffffff;--ink:#202b3c;--muted:#4f6075;--rule:#cfd8e3;--minor:#e5eaf0;--highlight:#edf2ff;--accent:#30499e}
+  @media (prefers-color-scheme:dark) {
+    svg {--paper:#151b23;--ink:#e6edf3;--muted:#acbbce;--rule:#445266;--minor:#313f50;--highlight:#222f4e;--accent:#bdceff}
+  }
+  text {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+  .surface {fill:var(--paper);stroke:var(--rule)}
+  .rule {stroke:var(--rule);stroke-width:1}
+  .minor {stroke:var(--minor);stroke-width:1}
+  .highlight {fill:var(--highlight)}
+  .meta,.sd,.pm {fill:var(--muted)}
+  .metric,.group,.best,.ours {font-weight:700}
+  .ours {fill:var(--accent)}
+  .group {fill:var(--muted)}
+  .runner {text-decoration:underline;text-underline-offset:2px}
+</style>
+  <rect x="0.5" y="0.5" width="459" height="727" rx="10" class="surface"/>
+  <text x="230" y="28" font-size="16" text-anchor="middle" class="meta">Success rate (%) ↑</text>
+  <text x="16" y="61" font-size="18" text-anchor="start" class="group">Fixed horizon · π₀.₅</text>
+  <text x="146" y="95" font-size="14.5" text-anchor="middle" class="metric">h = 5</text>
+  <text x="231" y="95" font-size="14.5" text-anchor="middle" class="metric">h = 10</text>
+  <text x="316" y="95" font-size="14.5" text-anchor="middle" class="metric">h = 30</text>
+  <text x="401" y="95" font-size="14.5" text-anchor="middle" class="metric">h = 50</text>
+  <line x1="12" y1="113" x2="448" y2="113" class="rule"/>
+  <text x="16" y="145" font-size="16" text-anchor="start">Relocation</text>
+  <text x="146" y="139" font-size="20" text-anchor="middle">54.10</text>
+  <text x="146" y="158" font-size="15" text-anchor="middle" class="sd">± 0.87</text>
+  <text x="231" y="139" font-size="20" text-anchor="middle" class="runner">60.67</text>
+  <text x="231" y="158" font-size="15" text-anchor="middle" class="sd">± 2.75</text>
+  <text x="316" y="139" font-size="20" text-anchor="middle">59.90</text>
+  <text x="316" y="158" font-size="15" text-anchor="middle" class="sd">± 3.00</text>
+  <text x="401" y="139" font-size="20" text-anchor="middle">52.76</text>
+  <text x="401" y="158" font-size="15" text-anchor="middle" class="sd">± 1.47</text>
+  <text x="16" y="197" font-size="16" text-anchor="start">Container</text>
+  <text x="146" y="191" font-size="20" text-anchor="middle">46.48</text>
+  <text x="146" y="210" font-size="15" text-anchor="middle" class="sd">± 0.72</text>
+  <text x="231" y="191" font-size="20" text-anchor="middle">52.29</text>
+  <text x="231" y="210" font-size="15" text-anchor="middle" class="sd">± 0.76</text>
+  <text x="316" y="191" font-size="20" text-anchor="middle">57.76</text>
+  <text x="316" y="210" font-size="15" text-anchor="middle" class="sd">± 1.03</text>
+  <text x="401" y="191" font-size="20" text-anchor="middle">56.67</text>
+  <text x="401" y="210" font-size="15" text-anchor="middle" class="sd">± 1.44</text>
+  <text x="16" y="249" font-size="16" text-anchor="start">Rotation</text>
+  <text x="146" y="243" font-size="20" text-anchor="middle">40.38</text>
+  <text x="146" y="262" font-size="15" text-anchor="middle" class="sd">± 5.67</text>
+  <text x="231" y="243" font-size="20" text-anchor="middle" class="best">46.38</text>
+  <text x="231" y="262" font-size="15" text-anchor="middle" class="sd">± 3.06</text>
+  <text x="316" y="243" font-size="20" text-anchor="middle">44.57</text>
+  <text x="316" y="262" font-size="15" text-anchor="middle" class="sd">± 3.48</text>
+  <text x="401" y="243" font-size="20" text-anchor="middle">39.81</text>
+  <text x="401" y="262" font-size="15" text-anchor="middle" class="sd">± 0.59</text>
+  <text x="16" y="301" font-size="16" text-anchor="start">Button</text>
+  <text x="146" y="295" font-size="20" text-anchor="middle">22.38</text>
+  <text x="146" y="314" font-size="15" text-anchor="middle" class="sd">± 2.14</text>
+  <text x="231" y="295" font-size="20" text-anchor="middle">29.24</text>
+  <text x="231" y="314" font-size="15" text-anchor="middle" class="sd">± 2.92</text>
+  <text x="316" y="295" font-size="20" text-anchor="middle" class="best">32.48</text>
+  <text x="316" y="314" font-size="15" text-anchor="middle" class="sd">± 2.75</text>
+  <text x="401" y="295" font-size="20" text-anchor="middle">26.38</text>
+  <text x="401" y="314" font-size="15" text-anchor="middle" class="sd">± 1.86</text>
+  <text x="16" y="353" font-size="16" text-anchor="start" class="metric">Overall</text>
+  <line x1="12" y1="321" x2="448" y2="321" class="rule"/>
+  <text x="146" y="347" font-size="20" text-anchor="middle">40.83</text>
+  <text x="146" y="366" font-size="15" text-anchor="middle" class="sd">± 1.16</text>
+  <text x="231" y="347" font-size="20" text-anchor="middle">47.14</text>
+  <text x="231" y="366" font-size="15" text-anchor="middle" class="sd">± 1.04</text>
+  <text x="316" y="347" font-size="20" text-anchor="middle" class="runner">48.68</text>
+  <text x="316" y="366" font-size="15" text-anchor="middle" class="sd">± 0.97</text>
+  <text x="401" y="347" font-size="20" text-anchor="middle">43.90</text>
+  <text x="401" y="366" font-size="15" text-anchor="middle" class="sd">± 0.46</text>
+  <line x1="12" y1="378" x2="448" y2="378" class="rule"/>
+  <text x="16" y="401" font-size="18" text-anchor="start" class="group">Adaptive horizon</text>
+  <rect x="361" y="411" width="81" height="306" rx="5" class="highlight"/>
+  <text x="146" y="427" font-size="14.5" text-anchor="middle" class="metric">AAC</text>
+  <text x="146" y="444" font-size="14" text-anchor="middle" class="meta">(N = 20)</text>
+  <text x="231" y="435" font-size="14.5" text-anchor="middle" class="metric">AutoHorizon</text>
+  <text x="316" y="427" font-size="14.5" text-anchor="middle" class="metric">Random</text>
+  <text x="316" y="444" font-size="14" text-anchor="middle" class="meta">horizon†</text>
+  <text x="401" y="427" font-size="14.5" text-anchor="middle" class="ours">KPE-AC</text>
+  <text x="401" y="444" font-size="14" text-anchor="middle" class="meta">(ours)</text>
+  <line x1="12" y1="453" x2="448" y2="453" class="rule"/>
+  <text x="16" y="485" font-size="16" text-anchor="start">Relocation</text>
+  <text x="146" y="479" font-size="20" text-anchor="middle">52.57</text>
+  <text x="146" y="498" font-size="15" text-anchor="middle" class="sd">± 2.00</text>
+  <text x="231" y="479" font-size="20" text-anchor="middle">54.57</text>
+  <text x="231" y="498" font-size="15" text-anchor="middle" class="sd">± 1.43</text>
+  <text x="316" y="479" font-size="20" text-anchor="middle">55.94</text>
+  <text x="316" y="498" font-size="15" text-anchor="middle" class="sd">± 1.05</text>
+  <text x="401" y="479" font-size="20" text-anchor="middle" class="best">61.52</text>
+  <text x="401" y="498" font-size="15" text-anchor="middle" class="sd">± 2.92</text>
+  <text x="16" y="537" font-size="16" text-anchor="start">Container</text>
+  <text x="146" y="531" font-size="20" text-anchor="middle">54.29</text>
+  <text x="146" y="550" font-size="15" text-anchor="middle" class="sd">± 3.37</text>
+  <text x="231" y="531" font-size="20" text-anchor="middle">58.29</text>
+  <text x="231" y="550" font-size="15" text-anchor="middle" class="sd">± 1.48</text>
+  <text x="316" y="531" font-size="20" text-anchor="middle" class="runner">58.54</text>
+  <text x="316" y="550" font-size="15" text-anchor="middle" class="sd">± 2.93</text>
+  <text x="401" y="531" font-size="20" text-anchor="middle" class="best">61.33</text>
+  <text x="401" y="550" font-size="15" text-anchor="middle" class="sd">± 0.66</text>
+  <text x="16" y="589" font-size="16" text-anchor="start">Rotation</text>
+  <text x="146" y="583" font-size="20" text-anchor="middle">36.67</text>
+  <text x="146" y="602" font-size="15" text-anchor="middle" class="sd">± 1.67</text>
+  <text x="231" y="583" font-size="20" text-anchor="middle">38.86</text>
+  <text x="231" y="602" font-size="15" text-anchor="middle" class="sd">± 2.23</text>
+  <text x="316" y="583" font-size="20" text-anchor="middle">42.81</text>
+  <text x="316" y="602" font-size="15" text-anchor="middle" class="sd">± 1.30</text>
+  <text x="401" y="583" font-size="20" text-anchor="middle" class="runner">44.95</text>
+  <text x="401" y="602" font-size="15" text-anchor="middle" class="sd">± 2.46</text>
+  <text x="16" y="641" font-size="16" text-anchor="start">Button</text>
+  <text x="146" y="635" font-size="20" text-anchor="middle">25.33</text>
+  <text x="146" y="654" font-size="15" text-anchor="middle" class="sd">± 1.00</text>
+  <text x="231" y="635" font-size="20" text-anchor="middle" class="runner">31.90</text>
+  <text x="231" y="654" font-size="15" text-anchor="middle" class="sd">± 2.92</text>
+  <text x="316" y="635" font-size="20" text-anchor="middle">30.48</text>
+  <text x="316" y="654" font-size="15" text-anchor="middle" class="sd">± 5.04</text>
+  <text x="401" y="635" font-size="20" text-anchor="middle">30.67</text>
+  <text x="401" y="654" font-size="15" text-anchor="middle" class="sd">± 4.36</text>
+  <text x="16" y="693" font-size="16" text-anchor="start" class="metric">Overall</text>
+  <line x1="12" y1="661" x2="448" y2="661" class="rule"/>
+  <text x="146" y="687" font-size="20" text-anchor="middle">42.21</text>
+  <text x="146" y="706" font-size="15" text-anchor="middle" class="sd">± 0.19</text>
+  <text x="231" y="687" font-size="20" text-anchor="middle">45.90</text>
+  <text x="231" y="706" font-size="15" text-anchor="middle" class="sd">± 1.34</text>
+  <text x="316" y="687" font-size="20" text-anchor="middle">46.94</text>
+  <text x="316" y="706" font-size="15" text-anchor="middle" class="sd">± 1.98</text>
+  <text x="401" y="687" font-size="20" text-anchor="middle" class="best">49.62</text>
+  <text x="401" y="706" font-size="15" text-anchor="middle" class="sd">± 1.20</text>
+</svg>

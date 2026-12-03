@@ -33,6 +33,18 @@
 
 **Table 1. Success rates (%) on 28 RoboCasa tasks.** Entries report mean ± SD across three environment seeds, with 50 episodes per task and seed. *h* denotes the execution horizon.
 
+<picture>
+  <source media="(max-width: 690px)" srcset="assets/readme/robocasa-table1-mobile.svg">
+  <img src="assets/readme/robocasa-table1.svg" width="960" alt="RoboCasa success rates. KPE-AC achieves the highest overall result, 49.62 ± 1.20%. Full results follow in the text table.">
+</picture>
+
+**Bold** and <ins>underlined</ins> means mark the best and second-best results for each task group and overall.
+
+<sup>†</sup> At each query, the random-horizon control independently samples from a fixed histogram of KPE-AC’s selected horizons pooled over successful and failed rollouts, without conditioning on the current observation.
+
+<details>
+<summary>View Table 1 as text</summary>
+
 <table>
   <thead>
     <tr>
@@ -123,7 +135,7 @@
   </tbody>
 </table>
 
-<sup>†</sup>At each query, the control independently samples from a fixed histogram of KPE-AC’s selected horizons pooled over successful and failed rollouts, without conditioning on the current observation. **Bold** and <ins>underlined</ins> means mark the best and second-best results per column.
+</details>
 
 ## Run the RoboCasa code
 
@@ -150,4 +162,3 @@ PYTHONPATH=code python -m unittest discover -s code/tests -v
   note   = {Preprint}
 }
 ```
-
