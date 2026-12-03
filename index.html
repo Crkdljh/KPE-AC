@@ -32,7 +32,6 @@
   <symbol id="trace-icon" viewBox="0 0 24 24"><path d="M2 17h6V7h7v6h7"/></symbol>
   <symbol id="archive-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-10 5h6"/></symbol>
   <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18"/></symbol>
-  <symbol id="camera-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="m16 10 5-3v11l-5-3"/></symbol>
   <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 <header class="masthead">
@@ -55,22 +54,9 @@
     </div>
   </div>
   <section id="abstract" class="abstract-band" aria-labelledby="abstract-title">
-    <div class="wrap abstract-grid">
-      <div class="abstract-text">
-        <h2 id="abstract-title">Abstract</h2>
-        <p>Action chunking enables a vision-language-action (VLA) policy to predict multiple future actions in a single inference, improving efficiency while maintaining temporal coherence. A main challenge is selecting the execution horizon—that is, how many actions from the generated chunk to execute before querying the policy again. Short horizons allow frequent observation updates and more precise control but require more computation, whereas long horizons reduce inference frequency but delay responses to changes in the environment. Recent works have proposed adaptive execution-horizon selection methods, but this problem is still underexplored. In this work, we look inside the generation process of a single action chunk to guide adaptive action chunking. Inspired by Kinetic Path Energy analysis in image generation, we introduce Kinetic Path Energy-guided Adaptive Chunking (KPE-AC). We adapt KPE to action generation by measuring deviations from constant-velocity transport, yielding correction KPE. We analyze how this energy reflects uncertainty in future actions and leverage it to determine how many actions to execute. Beyond looking inside a single action chunk, we assess Cross-Chunk Consistency (CCC) by comparing actions predicted for the same future time steps in the previous and current action chunks. CCC adjusts the execution horizon while leaving the predicted actions unchanged. Experiments in simulation and real-world manipulation demonstrate the effectiveness of KPE-AC across multiple flow-based VLA backbones.</p>
-      </div>
-      <figure class="feature-film" id="featured-trial">
-        <div class="camera-housing">
-          <div class="film-heading"><span class="film-platform"><svg class="icon" aria-hidden="true"><use href="#camera-icon"/></svg>SO-101 <span>·</span> Real robot</span>
-            <div class="camera-toggle" role="group" aria-label="Camera view" hidden>
-              <button type="button" data-camera="front" aria-pressed="true">Front</button><button type="button" data-camera="wrist" aria-pressed="false">Wrist</button>
-            </div>
-          </div>
-          <video id="hero-video" width="640" height="480" controls playsinline muted loop preload="metadata" poster="assets/so101/banana-front.webp" aria-label="SO-101 places the banana in the tray, front camera"><source src="assets/so101/banana-front.mp4" type="video/mp4"><a href="assets/so101/banana-front.mp4">Open video</a></video>
-        </div>
-        <figcaption><span>Pick-and-Place <i>/</i> Banana into tray</span><span class="film-meta">Trial 004 · 1×</span></figcaption>
-      </figure>
+    <div class="wrap abstract-text">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Action chunking enables a vision-language-action (VLA) policy to predict multiple future actions in a single inference, improving efficiency while maintaining temporal coherence. A main challenge is selecting the execution horizon—that is, how many actions from the generated chunk to execute before querying the policy again. Short horizons allow frequent observation updates and more precise control but require more computation, whereas long horizons reduce inference frequency but delay responses to changes in the environment. Recent works have proposed adaptive execution-horizon selection methods, but this problem is still underexplored. In this work, we look inside the generation process of a single action chunk to guide adaptive action chunking. Inspired by Kinetic Path Energy analysis in image generation, we introduce Kinetic Path Energy-guided Adaptive Chunking (KPE-AC). We adapt KPE to action generation by measuring deviations from constant-velocity transport, yielding correction KPE. We analyze how this energy reflects uncertainty in future actions and leverage it to determine how many actions to execute. Beyond looking inside a single action chunk, we assess Cross-Chunk Consistency (CCC) by comparing actions predicted for the same future time steps in the previous and current action chunks. CCC adjusts the execution horizon while leaving the predicted actions unchanged. Experiments in simulation and real-world manipulation demonstrate the effectiveness of KPE-AC across multiple flow-based VLA backbones.</p>
     </div>
   </section>
   <section id="method" class="wrap content-section method" aria-labelledby="method-title">

@@ -357,68 +357,6 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 updateNavigation();
 
-const featured = byId('hero-video');
-const cameraButtons = [...document.querySelectorAll('[data-camera]')];
-let camera = 'front';
-let requestedMoment = null;
-let featuredAutoplay = !reducedMotion.matches;
-let featureVisible = false;
-
-// Keep the chosen camera on the same recorded frame, even during a second switch.
-function restoreFeaturedMoment() {
-  const request = requestedMoment;
-  if (!request || featured.readyState < 1) return;
-  const cameraFile = new URL('assets/so101/banana-' + camera + '.mp4', document.baseURI).href;
-  if (featured.currentSrc !== cameraFile && featured.currentSrc !== localMediaCopies.get(cameraFile)?.url) return;
-  const requestedTime = Math.min(request.time, featured.duration - 1 / 15);
-  if (requestedTime > 0 && !canSeekTo(featured, requestedTime)) {
-    if (featured.readyState >= 2) ensureSeekable(featured);
-    return;
-  }
-  if (Math.abs(featured.currentTime - requestedTime) > 1 / 60) {
-    featured.currentTime = requestedTime;
-    return;
-  }
-  if (featured.seeking || featured.readyState < 2) return;
-  requestedMoment = null;
-  if (request.playing && featureVisible && !document.hidden) featured.play().catch(() => {});
-}
-for (const eventName of ['loadedmetadata','loadeddata','progress','canplay','canplaythrough','seeked']) {
-  featured.addEventListener(eventName, restoreFeaturedMoment);
-}
-for (const button of cameraButtons) {
-  button.addEventListener('click', () => {
-    const name = button.dataset.camera;
-    if (name === camera) return;
-    const time = requestedMoment?.time ?? featured.currentTime;
-    const playing = requestedMoment?.playing ?? !featured.paused;
-    featuredAutoplay = false;
-    featured.pause();
-    camera = name;
-    requestedMoment = {time, playing};
-    featured.poster = 'assets/so101/banana-' + camera + '.webp';
-    featured.setAttribute('aria-label', 'SO-101 places the banana in the tray, ' + camera + ' camera');
-    for (const option of cameraButtons) option.setAttribute('aria-pressed', String(option === button));
-    const url = new URL('assets/so101/banana-' + camera + '.mp4', document.baseURI).href;
-    featured.src = localMediaCopies.get(url)?.url || url;
-    featured.load();
-  });
-}
-document.querySelector('.camera-toggle').hidden = false;
-
-new IntersectionObserver(([entry]) => {
-  featureVisible = entry.isIntersecting;
-  if (featureVisible && featuredAutoplay && !document.hidden) {
-    featuredAutoplay = false;
-    featured.play().catch(() => {});
-  } else if (!featureVisible) {
-    featured.pause();
-    if (requestedMoment) requestedMoment.playing = false;
-  }
-}, {threshold:.22}).observe(featured);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) { featuredAutoplay = false; featured.pause(); }
-});
 // Some static file servers return an MP4 without byte-range support. A local
 // object URL gives these small recordings a seekable timeline in that case.
 const localMediaCopies = new Map();
@@ -445,26 +383,19 @@ async function ensureSeekable(element) {
   if (element.currentSrc !== source || (element.src && element.src !== source)) return;
   const time = element.currentTime;
   const playing = !element.paused;
-  if (element === featured) {
-    if (!source.endsWith('/banana-' + camera + '.mp4')) return;
-    requestedMoment ??= {time, playing};
-  } else {
-    element.addEventListener('loadedmetadata', () => {
-      if (element.currentSrc !== copy.url) return;
-      if (element === video && pendingFrame !== null) commitPendingSeek();
-      else if (time > 0) element.currentTime = time;
-      if (playing && !document.hidden && element.getBoundingClientRect().bottom > 0 &&
-          element.getBoundingClientRect().top < innerHeight) element.play().catch(() => {});
-    }, {once:true});
-  }
+  element.addEventListener('loadedmetadata', () => {
+    if (element.currentSrc !== copy.url) return;
+    if (element === video && pendingFrame !== null) commitPendingSeek();
+    else if (time > 0) element.currentTime = time;
+    if (playing && !document.hidden && element.getBoundingClientRect().bottom > 0 &&
+        element.getBoundingClientRect().top < innerHeight) element.play().catch(() => {});
+  }, {once:true});
   element.src = copy.url;
   element.load();
 }
 const media = [...document.querySelectorAll('video')];
 for (const item of media) {
-  item.addEventListener('canplay', () => {
-    if (item !== featured || requestedMoment || !item.paused) ensureSeekable(item);
-  });
+  item.addEventListener('canplay', () => ensureSeekable(item));
   item.addEventListener('play', () => {
     if (item.readyState >= 2) ensureSeekable(item);
     for (const other of media) if (other !== item && !other.paused) other.pause();
@@ -476,7 +407,6 @@ const galleryVisibility = new IntersectionObserver(entries => {
 for (const item of document.querySelectorAll('.gallery-film video, .suite-film video')) galleryVisibility.observe(item);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    if (requestedMoment) requestedMoment.playing = false;
     for (const item of media) item.pause();
   }
 });
