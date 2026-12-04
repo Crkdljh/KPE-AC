@@ -2,9 +2,11 @@
 
 This branch contains the project page for *Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models*. The page shows SO-101 robot trials, RoboCasa rollouts with synchronized execution-horizon graphs, and LIBERO results. For the controller and instructions to run an evaluation, see the [main README](https://github.com/CrookdGenius/KPE-AC/blob/main/README.md).
 
-## Preview
+[Visit the KPE-AC project page](https://kpe-ac.leveltapir8.chatgpt.site/).
 
-The [private preview](http://localhost:59306/preview/) opens in the browser connected to the project's preview tunnel. To preview a separate checkout on your own computer, run the following commands.
+## Local development
+
+To run the page on your computer, clone this branch and start a local server.
 
 ```bash
 git clone --branch website --single-branch https://github.com/CrookdGenius/KPE-AC.git KPE-AC-website
