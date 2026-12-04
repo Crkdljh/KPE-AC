@@ -9,7 +9,7 @@
 <p align="center">
   <img src="assets/readme/arxiv.svg" alt="arXiv (coming soon)">
   &nbsp;
-  <a href="https://crookdgenius.github.io/KPE-AC/"><img src="assets/readme/website.svg" alt="Project page"></a>
+  <a href="https://crkdljh.github.io/KPE-AC/"><img src="assets/readme/website.svg" alt="Project page"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ KPE-AC chooses how many actions a vision-language-action policy executes before 
 The controller tests run on a CPU with Python and NumPy.
 
 ```bash
-git clone https://github.com/CrookdGenius/KPE-AC.git
+git clone https://github.com/Crkdljh/KPE-AC.git
 cd KPE-AC/supplementary
 python3 -m venv .venv-controller
 source .venv-controller/bin/activate
