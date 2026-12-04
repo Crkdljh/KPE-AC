@@ -1,15 +1,15 @@
 # KPE-AC project page
 
-This branch contains the project page for *Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models*. The page shows SO-101 robot trials, RoboCasa rollouts with synchronized execution-horizon graphs, and LIBERO results. For the controller and instructions to run an evaluation, see the [main README](https://github.com/CrookdGenius/KPE-AC/blob/main/README.md).
+This branch contains the project page for *Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models*. The page shows SO-101 robot trials, RoboCasa rollouts with synchronized execution-horizon graphs, and LIBERO results. For the controller and instructions to run an evaluation, see the [main README](https://github.com/Crkdljh/KPE-AC/blob/main/README.md).
 
-[Visit the KPE-AC project page](https://crookdgenius.github.io/KPE-AC/).
+[Visit the KPE-AC project page](https://crkdljh.github.io/KPE-AC/).
 
 ## Local development
 
 To run the page on your computer, clone this branch and start a local server.
 
 ```bash
-git clone --branch website --single-branch https://github.com/CrookdGenius/KPE-AC.git KPE-AC-website
+git clone --branch website --single-branch https://github.com/Crkdljh/KPE-AC.git KPE-AC-website
 cd KPE-AC-website
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
