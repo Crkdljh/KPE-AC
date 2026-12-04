@@ -9,7 +9,7 @@
 <p align="center">
   <img src="assets/readme/arxiv.svg" alt="arXiv (coming soon)">
   &nbsp;
-  <a href="http://localhost:59306/preview/"><img src="assets/readme/website.svg" alt="Project page"></a>
+  <a href="https://kpe-ac.leveltapir8.chatgpt.site/"><img src="assets/readme/website.svg" alt="Project page"></a>
 </p>
 
 <p align="center">
