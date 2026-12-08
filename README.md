@@ -1,6 +1,6 @@
 # KPE-AC project page
 
-This branch contains the project page for *Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models*. The page shows SO-101 robot trials, RoboCasa rollouts with synchronized execution-horizon graphs, and LIBERO results. For the controller and instructions to run an evaluation, see the [main README](https://github.com/Crkdljh/KPE-AC/blob/main/README.md).
+This branch contains the project page for [*Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models*](https://arxiv.org/abs/2612.10401). The page shows SO-101 robot trials, RoboCasa rollouts with synchronized execution-horizon graphs, and LIBERO results. For the controller and instructions to run an evaluation, see the [main README](https://github.com/Crkdljh/KPE-AC/blob/main/README.md).
 
 [Visit the KPE-AC project page](https://crkdljh.github.io/KPE-AC/).
 
