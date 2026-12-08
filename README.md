@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/arxiv.svg" alt="arXiv (coming soon)">
+  <a href="https://arxiv.org/abs/2612.10401"><img src="assets/readme/arxiv.svg" alt="arXiv:2612.10401"></a>
   &nbsp;
   <a href="https://crkdljh.github.io/KPE-AC/"><img src="assets/readme/website.svg" alt="Project page"></a>
 </p>
@@ -254,6 +254,9 @@ PY
   title  = {{KPE-AC}: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models},
   author = {Lee, Junhyuk and Kong, Mangyu and Oh, Sekwon and Kim, Euntai},
   year   = {2026},
-  note   = {Preprint}
+  eprint = {2612.10401},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.10401}
 }
 ```
