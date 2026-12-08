@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.10401"><img src="assets/readme/arxiv.svg" alt="arXiv:2612.10401"></a>
+  <a href="https://arxiv.org/abs/2612.10401"><img src="https://raw.githubusercontent.com/Crkdljh/KPE-AC/e3aa438f5174fda35512098a1f7f0353d4012632/assets/readme/arxiv.svg" alt="arXiv:2612.10401"></a>
   &nbsp;
-  <a href="https://crkdljh.github.io/KPE-AC/"><img src="assets/readme/website.svg" alt="Project page"></a>
+  <a href="https://crkdljh.github.io/KPE-AC/"><img src="https://raw.githubusercontent.com/Crkdljh/KPE-AC/e3aa438f5174fda35512098a1f7f0353d4012632/assets/readme/website.svg" alt="Project page"></a>
 </p>
 
 <p align="center">
