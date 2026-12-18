@@ -49,6 +49,7 @@ button,a,select,summary {touch-action:manipulation;-webkit-tap-highlight-color:t
 h1 {font-weight:630;font-size:clamp(2.05rem,3.7vw,3.9rem);line-height:1.07;letter-spacing:-.052em;text-wrap:balance}
 .project-name,.title-bridge {color:var(--blue)}
 .project-name {white-space:nowrap}
+.venue {margin-top:clamp(.75rem,1.5vw,1.4rem);font-size:clamp(1.25rem,2.25vw,2rem);font-weight:650;line-height:1.15;letter-spacing:-.025em}
 .authors {display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.35rem;margin-top:1rem;font-size:1.04rem;font-weight:550;letter-spacing:-.018em}
 .authors>span {white-space:nowrap}
 .author-homepage {color:var(--deep);text-decoration:underline;text-underline-offset:.17em}
