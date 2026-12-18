@@ -1,5 +1,7 @@
 <h1 align="center">KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models</h1>
 
+<p align="center"><strong>ICLR 2027</strong></p>
+
 <p align="center">
   <strong>Junhyuk Lee</strong><sup>*</sup> · <strong>Mangyu Kong</strong><sup>*</sup> · <strong>Sekwon Oh</strong> · <strong>Euntai Kim</strong><sup>†</sup><br>
   Yonsei University<br>
